@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="10">
+<meta name="version" content="11">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -21,7 +21,7 @@ button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px
 .haus+.haus{margin-top:26px}
 .feld{position:relative;border-radius:37px;padding:6px 20px;background:linear-gradient(170deg,#ffffff1a,#ffffff08 40%,#ffffff12);box-shadow:inset 0 0 24px #ffffff26}
 .feld::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(155deg,#ffffffd9,#ffffff40 30%,#ffffff26 60%,#ffffff99);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.seite{max-width:600px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(112px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.seite{max-width:600px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(150px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 /* Kalenderwoche */
 .kw{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;align-items:center;padding:8px 8px 0;touch-action:pan-y}
 .kw button{height:62px;border-radius:99px;font-size:20px;font-weight:300;font-variant-numeric:tabular-nums;color:var(--ink2)}
@@ -29,52 +29,8 @@ button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px
 .kw span{text-align:center;font-size:20px;font-weight:300;color:#8d8d8d}.kw span:first-child{font-size:16px}
 .kw .jetzt{font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 .kw .jetzt::after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:#fff;margin:0 auto}
-/* Startseite */
-[hidden]{display:none!important}#s-training{padding-bottom:140px}
-.titel{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 8px 20px}.titel h1{margin:0;font-weight:400}.titel p{color:var(--ink2);white-space:nowrap}
-.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.kachel{position:relative;border-radius:32px;background:linear-gradient(170deg,#2a2a2a,#191919 45%,#1c1c1c);text-align:left;display:block;width:100%;padding:18px}
-.kachel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(165deg,#ffffff8c,#ffffff24 35%,#ffffff14 65%,#ffffff40);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.breit{grid-column:1/-1}.quad{min-height:146px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.kachel b{display:block;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-.01em}.kachel small{display:block;font-size:14.5px;color:#b4b4b4;margin-top:3px}
-.ring{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.gross{font-size:40px;line-height:58px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.gross i{font:400 17px/1 inherit;font-style:normal;font-size:17px;font-weight:400;letter-spacing:0;color:#b4b4b4;margin-left:5px}
-.jahrfeld{display:block;width:100%;margin-top:14px}
-.rz{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.rz small{margin:0}
-.zur{width:44px;height:44px;margin:0 2px 0 -8px;display:grid;place-items:center;border-radius:99px;align-self:center;flex:none}.zur svg{width:26px;height:26px}.zur+h1{flex:1}
-.schnell{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 8px 12px}.schnell button{display:grid;justify-items:center;gap:7px;font-size:14px}
-.schnell i,.hak{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#343434}.schnell svg,.sk header>svg{flex:none;width:26px;height:26px}
-.schnell [aria-pressed=true] i,.hak[aria-pressed=true]{background:#fff;color:#111}
-svg.l{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.dauer{display:grid;grid-template-columns:1fr 44px 78px 44px;align-items:center;min-height:52px;font-size:17px}.dauer button{width:44px;height:44px;border-radius:50%;background:#343434;font-size:22px;font-weight:300;line-height:1}.dauer output{text-align:center;font-variant-numeric:tabular-nums}
-#sport .dauer{margin:-4px 0 8px}#sport .dauer span{visibility:hidden}.dauer{scroll-margin:120px}.schnell .dauer{grid-column:1/-1;margin:0 10px}.schnell .dauer button{display:block}.schnell button+.dauer{margin-top:12px}
-/* Aktivität */
-.sk{margin-bottom:12px;padding:16px 18px 18px}.sk header{display:flex;align-items:center;gap:13px}.sk header>div{flex:1}
-.hak{width:46px;height:46px;flex:none}.hak svg{width:22px;height:22px}
-.netz{display:block;width:100%;margin-top:12px;border-radius:8px}.netz svg{display:block;width:100%}
-/* Strava */
-.lauf{display:flex;align-items:center;gap:14px}.lauf>span:nth-child(2){flex:1}.lauf .gross{font-size:30px;line-height:1.1}.lauf svg{width:26px;height:26px;flex:none}
-.sfuss{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:14.5px;color:#b4b4b4}.sfuss a,.sfuss button{min-height:44px;display:flex;align-items:center;color:#fff;text-decoration:underline;text-underline-offset:3px}
-#strava .kachel{display:grid;gap:16px;padding:22px 20px}#strava h2{font-size:26px;font-weight:400}#strava ol{margin:0;padding-left:22px;display:grid;gap:10px}#strava label{display:grid;gap:6px;font-size:15px;color:#b4b4b4}
-#strava input{height:50px;border-radius:16px;padding:0 14px;background:#0009;color:#fff;font-size:17px;width:100%}#strava .los{width:100%;height:58px;font-size:18px}#smeld:empty{display:none}#strava code{font:inherit;color:#fff;font-weight:600;overflow-wrap:anywhere}#strava .still{min-height:44px;color:#dedede}
-/* Leiste unten */
-.tabs{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));height:70px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:99px;background:#171717e0;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff40,0 16px 44px #000000b3}
-.tabs button{display:grid;place-content:center;justify-items:center;gap:3px;border-radius:99px;font-size:12px;color:#a8a8a8}.tabs svg{width:24px;height:24px}.tabs [aria-current]{color:#fff;background:#ffffff1f}
-/* Aktive Tage: je heller, desto mehr Zeit */
-dialog{border:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:linear-gradient(#050505bf,#050505e6),#0a0a0a url(licht.jpg) center/cover;padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
-#monat:focus,#stitel:focus{outline:none}dialog>*{max-width:576px;margin:0 auto}dialog>.los{display:block;width:100%;height:58px;font-size:18px;margin-top:20px}
-html:has(dialog[open]){overflow:hidden}
-.mkopf{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:10px 6px 6px;text-align:center}.mkopf h2{font-size:26px;font-weight:300;letter-spacing:-.02em}
-.mkopf button{height:48px;display:grid;place-items:center;border-radius:99px}.mkopf i{width:10px;height:10px;border:solid #fff;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}.mkopf button:last-child i{transform:rotate(225deg)}.mkopf button:disabled{opacity:.25}
-.gitter{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:4px 8px 18px;text-align:center}.gitter span{font-size:14px;color:var(--ink2);padding:4px 0}
-.gitter button{height:46px;border-radius:15px;font-variant-numeric:tabular-nums;background:#1b1b1b}
-.gitter button:disabled{background:none;color:#8d8d8d;cursor:default}
-.gitter .s1{background:#606060}.gitter .s2{background:#969696;color:#000}.gitter .s3{background:#cbcbcb;color:#000}.gitter .s4{background:#fff;color:#000}
-.gitter [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:4px}.gitter [aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
-#tagname{font-size:17px;font-weight:400;padding:14px 0 6px}
-#sport>button{width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:20px;font-weight:300}#sport small{display:block;font-size:14px;font-weight:400;color:var(--ink2)}
-#sport i{width:30px;height:30px;border-radius:50%;border:1.5px solid #ffffffb3;display:grid;place-items:center}#sport [aria-pressed=true] i{background:#fff;border-color:#fff}#sport [aria-pressed=true] i::after{content:"";width:6px;height:12px;border:solid #111;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.kopf{padding:20px 16px 30px;text-align:center}
+.wtag{text-align:center;padding-top:14px;color:var(--ink2)}
+.kopf{padding:12px 16px 30px;text-align:center}
 h1{font-size:clamp(34px,9.4vw,46px);line-height:1.08;font-weight:300;letter-spacing:-.025em;text-wrap:balance;margin:0 0 6px}
 .kopf p+p{margin-top:8px}.kopf p{color:var(--ink2);text-wrap:pretty}
 /* Übungen */
@@ -89,15 +45,13 @@ details[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .foto img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;background:#0003;filter:grayscale(1) contrast(1.06)}.foto svg{width:100%;grid-column:1/-1;height:170px;border-radius:16px;background:var(--mulde)}.foto p{grid-column:1/-1;font-size:14px;color:var(--ink2)}
 .kg{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .kg>span{font-size:15px;color:var(--ink2);line-height:1.3}
-.st{display:flex;align-items:baseline;gap:4px;padding:0 16px 0 6px;border-radius:99px;background:var(--mulde);color:var(--ink2);flex:none}
-.st input{width:54px;height:46px;text-align:right;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:8px}.st input::placeholder{color:var(--ink2);opacity:1;font-weight:300}
-#status{padding:8px 0 20px}
-.alle .kg{margin:0;padding:7px 0}.alle b{display:block;font-size:17px;color:var(--ink);font-weight:400}
-.alle .ohne{font-size:15px;color:var(--ink2);min-height:46px;display:flex;align-items:center;text-align:right}
+.st{display:flex;align-items:center;border-radius:99px;background:var(--mulde);flex:none}.st button{width:40px;height:48px;font-size:24px;font-weight:300;line-height:1;border-radius:99px}
+.st label{display:flex;align-items:baseline;gap:3px;color:var(--ink2);font-size:14px}.st input{width:54px;height:48px;padding:0;text-align:right;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:8px}.st input::placeholder{color:var(--ink2);opacity:1;font-weight:300}
+#status{text-align:center;padding:10px 16px}#status:empty{display:none}
 summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:300}summary::-webkit-details-marker{display:none}
 .text{padding-bottom:20px;display:grid;gap:12px}.text h3{font-size:17px;font-weight:500}.text ul{padding-left:20px;display:grid;gap:8px}a{color:#fff}
 /* Runden und Pause */
-.uhr{position:fixed;z-index:5;left:50%;bottom:calc(82px + max(12px,env(safe-area-inset-bottom,0px)));width:min(576px,calc(100% - 24px));transform:translateX(-50%);border-radius:38px;padding:10px 12px 12px 20px;background:#101010c7;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 26px #ffffff4d,inset 0 0 4px #ffffff66,0 16px 44px #000000b3}
+.uhr{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));transform:translateX(-50%);border-radius:38px;padding:10px 12px 12px 20px;background:#101010c7;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 26px #ffffff4d,inset 0 0 4px #ffffff66,0 16px 44px #000000b3}
 .punkte{display:flex;margin-left:-9px}.punkte button{flex:0 1 40px;height:40px;display:grid;place-items:center;border-radius:99px}
 .punkte button::before{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid #ffffffb3}.punkte button[aria-pressed=true]::before{background:#fff;border-color:#fff}
 .zeile{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -112,18 +66,18 @@ summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:
 </style></head><body>
 <div class="licht" aria-hidden="true"></div><div class="oben" aria-hidden="true"></div>
 <main class="seite">
-<section id="s-start"><div class="titel"><h1 id="wtag"></h1><p id="datum"></p></div><div class="kacheln" id="kacheln"></div></section>
-<section id="s-training" hidden><div class="haus">
+<div class="haus">
 <nav class="kw" id="kw" aria-label="Kalenderwoche wählen"></nav>
+<p class="wtag" id="wtag"></p>
 <header class="kopf" id="kopf"></header>
-<div class="feld" id="liste"></div></div>
+<div class="feld" id="liste"></div><p class="neben" id="status" role="status"></p></div>
 <div class="haus"><div class="feld">
 <details><summary>So trainierst du</summary><div class="text">
 <div><h3>Diese Woche</h3><p id="woche"></p></div>
 <div><h3>Aufbau</h3><p>Alle vier Übungen direkt hintereinander, dann 2 Minuten Pause. Das ist eine Runde. Montag bis Freitag gleich, am Mittwoch zwei Runden weniger, damit du am Freitag noch stark bist. Stell vor dem Start alle Geräte bereit.</p></div>
 <div><h3>Aufwärmen, 8 Minuten</h3><p>2 Minuten locker am Boxsack, dann 10 Kniebeugen, 10 Liegestütze, 10 Hüftbrücken und 20 Sekunden Hängen. Nacken: Kopf je 10 Sekunden nach vorne, hinten, links und rechts gegen die Hand drücken, höchstens halbe Kraft. Danach 2 bis 3 leichte Sätze der ersten Übung.</p></div>
 <div><h3>Wie schwer</h3><p>So schwer, dass in der ersten Runde noch etwa 3 saubere Wiederholungen möglich wären. Wird die Technik unsauber, nimm Gewicht weg oder hör eine Runde früher auf.</p></div>
-<div><h3>Gewicht</h3><p>Am Montag suchen und eintragen, dann die ganze Woche stehen lassen. Zu leicht und keine Scheiben mehr: 3 Sekunden absenken und unten 2 Sekunden halten.</p></div>
+<div><h3>Gewicht</h3><p>Am Montag suchen und eintragen, dann die ganze Woche stehen lassen. Kommt die Übung wieder, steht das letzte Gewicht schon da. Zu leicht und keine Scheiben mehr: 3 Sekunden absenken und unten 2 Sekunden halten.</p></div>
 <div><h3>Stärker werden</h3><p>Nach acht Wochen beginnt der Plan von vorn. Nimm dann bei jeder Übung etwas mehr Gewicht als beim letzten Mal.</p></div></div></details>
 <details><summary>Sicherheit ohne Rack</summary><div class="text"><ul>
 <li>Zercher- und Frontkniebeuge nur so schwer, wie du die Stange sicher vom Boden aufnehmen kannst. Bei Fehlversuch nach vorne ablegen.</li>
@@ -136,24 +90,8 @@ summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:
 <li><b>Abwechseln spart Zeit.</b> Eine Metaanalyse fand keinen Kraftnachteil, eine Studie etwas weniger Zuwachs beim Latziehen. Vier Übungen am Stück sind strenger als zwei, darum die 2 Minuten Pause. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12011898/">Metaanalyse 2025</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39072654/">Iversen 2024</a></li>
 <li><b>Nackentraining</b> macht den Nacken stärker. Dass es Verletzungen verhindert, ist nicht bewiesen. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7838928/">Übersicht 2021</a></li></ul>
 <p>Übungswahl, Rundenzahl, Pausenlänge, Reserve und leichte Woche sind bewährte Trainingspraxis, kein direktes Studienergebnis. Üben ohne Partner ersetzt kein Mattentraining: Reaktion, Timing und Gegendruck lernst du nur mit einem Gegner.</p></div></details>
-</div></div></section>
-<section id="s-tage" hidden><div class="titel"><button type="button" class="zur" data-z="start" aria-label="Zurück zum Start"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><h1>Aktivität</h1><p id="jahr"></p></div><div id="netze"></div></section>
-<section id="s-gewichte" hidden><div class="titel"><h1>Gewichte</h1></div><div class="kachel"><div class="alle" id="alle"></div><p class="neben" id="status" role="status">Bleiben auf diesem Gerät gespeichert.</p></div></section></main>
-<dialog id="tage" aria-labelledby="monat"><div class="haus">
-<div class="mkopf"><button type="button" data-m="-1" aria-label="Vorheriger Monat"><i></i></button><h2 id="monat" tabindex="-1" aria-live="polite"></h2><button type="button" data-m="1" aria-label="Nächster Monat"><i></i></button></div>
-<div class="gitter" id="gitter"></div>
-<div class="feld"><h3 id="tagname"></h3><div id="sport"></div></div>
-</div><button type="button" class="los" id="zu">Schliessen</button></dialog>
-<dialog id="strava" aria-labelledby="stitel"><div class="kachel"><h2 id="stitel" tabindex="-1">Mit Strava verbinden</h2>
-<ol><li>Öffne <a href="https://www.strava.com/settings/api" target="_blank" rel="noopener">strava.com/settings/api</a> und leg eine Anwendung an. Dafür verlangt Strava ein Abo.</li><li>Bei «Authorization Callback Domain» eintragen: <code id="sdom"></code></li><li>Client-ID und Client-Secret hier einfügen. Beides bleibt auf diesem Gerät.</li></ol>
-<label>Client-ID<input id="sid" inputmode="numeric" autocomplete="off"></label>
-<label>Client-Secret<input id="sgeheim" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
-<p id="smeld" role="status"></p>
-<button type="button" class="los" id="slos">Verbinden</button>
-<details><summary>Du landest nach der Zusage in Safari?</summary><label>Kopier dort die Adresse und füg sie hier ein<input id="sadr" autocomplete="off" autocapitalize="off"></label></details>
-<button type="button" class="still" id="szu">Schliessen</button></div></dialog>
-<div class="uhr" id="uhr" hidden></div>
-<nav class="tabs" id="tabs" aria-label="Seiten"></nav>
+</div></div></main>
+<div class="uhr" id="uhr"></div>
 <script>
 {
 /*DATA*/
@@ -208,116 +146,31 @@ const mittwoch=()=>n===aktuell()&&heute()>=START&&new Date().getDay()===3&&!x().
 // Gewichte liegen auf dem Gerät (localStorage)
 const kg=lies("gewichte",{});
 const fmt=v=>v==null?"":String(v).replace(".",",");
-const st=(id,wo)=>`<label class="st"><input id="${wo}-${id}" data-id="${id}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" aria-label="${U[id].n}: Gewicht in kg" value="${fmt(kg[id])}">kg</label>`;
+// Langhantel in Schritten von 2,5 kg, sonst 1 kg; das Feld nimmt jede Zahl
+const schritt=id=>U[id].g.startsWith("Stange")?2.5:1;
+const st=id=>`<div class="st" role="group" aria-label="${U[id].n}: Gewicht"><button type="button" data-w="${id}" data-r="-1" aria-label="${fmt(schritt(id))} kg weniger">−</button><label><input data-id="${id}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" aria-label="${U[id].n}: Gewicht in kg" value="${fmt(kg[id])}">kg</label><button type="button" data-w="${id}" data-r="1" aria-label="${fmt(schritt(id))} kg mehr">+</button></div>`;
 const sag=t=>$("status").textContent=t;
 const zeigeKg=id=>document.querySelectorAll(`input[data-id="${id}"]`).forEach(i=>{if(i!==document.activeElement)i.value=fmt(kg[id])});
-const setz=(id,v)=>{v=!v||v<0?null:Math.min(500,Math.max(0,Math.round(v*100)/100));if((kg[id]??null)===v){zeigeKg(id);return}kg[id]=v;zeigeKg(id);start();sag(merke("gewichte",kg)?"Gespeichert auf diesem Gerät.":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.()};
+const setz=(id,v)=>{v=!v||v<0?null:Math.min(500,Math.max(0,Math.round(v*100)/100));if((kg[id]??null)===v){zeigeKg(id);return}kg[id]=v;zeigeKg(id);sag(merke("gewichte",kg)?"":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.()};
 document.addEventListener("change",e=>{const i=e.target.closest("input[data-id]");if(!i)return;const t=i.value.trim().replace(",",".");if(t!==""&&isNaN(+t)){i.value=fmt(kg[i.dataset.id]);return}setz(i.dataset.id,t===""?null:+t);i.value=fmt(kg[i.dataset.id])});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)setz(b.dataset.w,(kg[b.dataset.w]||0)+b.dataset.r*schritt(b.dataset.w))});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches?.("input[data-id]"))e.target.blur()});
-$("alle").innerHTML=Object.keys(U).sort((a,b)=>!U[a].g-!U[b].g).map(id=>`<div class="kg"><span><b>${U[id].n}</b>${U[id].g||""}</span>${U[id].g?st(id,"l"):`<div class="ohne">Körpergewicht</div>`}</div>`).join("");
 // Woche
 const sack=`<svg viewBox="0 0 320 170" role="img" aria-label="Skizze: Person umklammert den Boxsack" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M190 0V22" stroke-width="4"/><rect x="164" y="22" width="52" height="122" rx="14" stroke="#8f8f8f"/><circle cx="139" cy="38" r="13"/><path d="M143 62L133 106L148 134L138 160M133 106L112 134L98 160M144 66C160 80 190 84 222 74"/></svg>`;
 const bild=f=>`<img loading="lazy" alt="" src="bilder/${f}.jpg">`;
 const zeige=()=>{
 $("kw").innerHTML=[-2,-1,0,1,2].map(d=>{const m=n+d;return m<0||m>LETZTE?`<span aria-hidden="true">${nr(m)}</span>`:`<button type="button" data-n="${m}" aria-label="Kalenderwoche ${nr(m)}"${d?"":' class="jetzt" aria-current="true"'}>${d?"":"KW"}${nr(m)}</button>`}).join("");
 const mo=START+n*7*TAG,mi=mittwoch(),r=runden(x(),mi),wo=heute()<START&&!n?"Startet am Montag, 4. Januar":(n===aktuell()?"Diese Woche, ":"")+dat(mo,{day:"numeric",month:"long"})+" bis "+dat(mo+4*TAG,{day:"numeric",month:"long"});
+$("wtag").textContent=dat(heute(),{weekday:"long",day:"numeric",month:"long"});
 $("kopf").innerHTML=`<h1>${x().h}</h1><p>${r} Runden, ${Math.round(mins(x(),mi))} Minuten</p>${x().t?`<p>${x().t}</p>`:""}`;
 $("woche").textContent=`${wo}. Bereitstellen: ${x().a}.`;
-$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><div class="kg"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span>${w} ${ein}</span></button>${u.g?st(id,"k"):""}</div><div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p><p class="neben">${u.g?`Gewicht: ${u.g}. `:""}Ersatz: ${u.e}.</p></div></article>`}).join("");
+$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><div class="kg"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span>${w} ${ein}</span></button>${u.g?st(id):""}</div><div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p><p class="neben">${u.g?`Gewicht: ${u.g}. `:""}Ersatz: ${u.e}.</p></div></article>`}).join("");
 uhr()};
 $("liste").addEventListener("click",e=>{const k=e.target.closest(".auf");if(!k)return;const a=k.getAttribute("aria-expanded")!=="true";k.setAttribute("aria-expanded",a);$(k.getAttribute("aria-controls")).hidden=!a});
 const geh=m=>{if(m<0||m>LETZTE||m===n)return;n=m;zeige();$("kw").querySelector(".jetzt").focus({preventScroll:true})};
 $("kw").addEventListener("click",e=>{const k=e.target.closest("[data-n]");if(k)geh(+k.dataset.n)});
 $("kw").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")geh(n-1);if(e.key==="ArrowRight")geh(n+1)});
 let wx=null;$("kw").addEventListener("pointerdown",e=>wx=e.clientX);addEventListener("pointerup",e=>{if(wx==null)return;const d=e.clientX-wx;wx=null;if(Math.abs(d)>35)geh(n+(d<0?1:-1))});
-// Aktive Tage in Minuten: {"2027-01-04":{"kraft":40,"bjj":120}}, nur auf dem Gerät
-const SPORT={kraft:"Kraft",bjj:"BJJ",wrestling:"Wrestling",joggen:"Joggen"},tage=lies("tage",{}),GRUND={kraft:40,bjj:60,wrestling:60,joggen:30};
-for(const d in tage)if(Array.isArray(tage[d]))tage[d]=Object.fromEntries(tage[d].map(k=>[k,GRUND[k]])); // frühere Fassung ohne Zeit
-const iso=u=>new Date(u).toISOString().slice(0,10);
-let mon=0,tagw=heute();
-// Vorschlag: gleiche Dauer wie zuletzt am selben Wochentag, sonst wie zuletzt
-const wieLang=(u,k)=>{const l=Object.keys(tage).filter(d=>d!==iso(u)&&tage[d][k]).sort().reverse(),d=l.find(d=>new Date(d).getUTCDay()===new Date(u).getUTCDay())||l[0];return d?tage[d][k]:GRUND[k]};
-const std=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h>9?`${Math.round(m/60)} h`:h?`${h} h${r?" "+String(r).padStart(2,"0"):""}`:`${m} min`};
-const summe=m=>Object.values(m).reduce((a,b)=>a+b,0),stark=z=>!z?0:z<=45?1:z<=90?2:z<150?3:4;
-const steller=(u,k)=>am(u)[k]&&!(k==="joggen"&&lt.has(iso(u)))?`<div class="dauer" role="group" aria-label="Dauer ${SPORT[k]}"><span>${SPORT[k]}</span><button type="button" data-d="-15" data-g="${k}" data-t="${u}" aria-label="15 Minuten weniger">−</button><output>${std(am(u)[k])}</output><button type="button" data-d="15" data-g="${k}" data-t="${u}" aria-label="15 Minuten mehr">+</button></div>`:"";
-const trag=(u,k,min)=>{const m={...tage[iso(u)]};if(min)m[k]=min;else delete m[k];if(summe(m))tage[iso(u)]=m;else delete tage[iso(u)];merke("tage",tage);start();netze();navigator.storage?.persist?.()};
-const kalender=()=>{const h=new Date(heute()),a=Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon,1),e=Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon+1,0),name=dat(a,{month:"long"});
-$("monat").textContent=dat(a,{month:"long",year:"numeric"});document.querySelector('[data-m="1"]').disabled=mon>=0;
-let g=["Mo","Di","Mi","Do","Fr","Sa","So"].map(d=>`<span>${d}</span>`).join("")+"<b></b>".repeat((new Date(a).getUTCDay()+6)%7);
-for(let u=a;u<=e;u+=TAG){const m=am(u);g+=`<button type="button" data-u="${u}" class="s${stark(summe(m))}" aria-pressed="${u===tagw}"${u===heute()?' aria-current="date"':""}${u>heute()?" disabled":""} aria-label="${dat(u,{weekday:"long",day:"numeric",month:"long"})}: ${Object.keys(m).map(k=>SPORT[k]+" "+std(m[k])).join(", ")||"nichts eingetragen"}">${new Date(u).getUTCDate()}</button>`}
-$("gitter").innerHTML=g;$("tagname").textContent=dat(tagw,{weekday:"long",day:"numeric",month:"long"});
-$("sport").innerHTML=Object.keys(SPORT).map(k=>{let z=0;for(let u=a;u<=e;u+=TAG)z+=am(u)[k]||0;return `<button type="button" data-s="${k}" aria-pressed="${!!am(tagw)[k]}"><span>${SPORT[k]}<small>${std(z)} im ${name}</small></span><i></i></button>${steller(tagw,k)}`}).join("")};
-const auf=()=>{mon=0;tagw=heute();kalender();$("tage").showModal();$("monat").focus();$("tage").scrollTop=0};
-$("zu").addEventListener("click",()=>$("tage").close());
-$("tage").addEventListener("click",e=>{const b=e.target.closest("[data-m],[data-u],[data-s]");if(!b||b.disabled)return;const d=b.dataset;let ziel;
-if(d.m){mon+=+d.m;const h=new Date(heute());tagw=Math.min(heute(),Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon+1,0))}
-else if(d.u){tagw=+d.u;ziel=`[data-u="${d.u}"]`}
-else{trag(tagw,d.s,b.getAttribute("aria-pressed")!=="true"&&wieLang(tagw,d.s));ziel=`[data-s="${d.s}"]`}
-kalender();if(ziel)$("tage").querySelector(ziel).focus({preventScroll:true})});
-// Symbole, Startseite, Aktivität
-const L=p=>`<svg class="l" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const I={start:L('<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>'),
-kraft:L('<path d="M9 12h6M7.5 6.5v11M16.5 6.5v11M4.5 9v6M19.5 9v6M2.5 12h2M19.5 12h2"/>'),
-bjj:L('<path d="M2.5 8.5h7v4h-7zM14.5 8.5h7v4h-7z"/><rect x="9.5" y="7.5" width="5" height="6" rx="1.4"/><path d="M10 13.5l-3 6.5 3 .8 2.2-7.3M14 13.5l3 6.5-3 .8-2.2-7.3"/>'),
-wrestling:L('<path d="M8 3v4.5c0 2-1.5 2.500-1.500 4.500V16L5.500 21h5L12 17l1.500 4h5l-1-5v-4c0-2-1.500-2.500-1.500-4.500V3M8 3c0 4 1.500 6 4 6s4-2 4-6"/>'),
-joggen:L('<circle cx="15" cy="4.500" r="1.900"/><path d="M6.500 10.500L10 7.500l4 1.500-2.500 5 3.500 2.500-1 5M11 15.500L9 18.500H4.500M14 9l2 3h3.500"/>'),
-tage:L('<rect x="3.500" y="5" width="17" height="15.500" rx="4"/><path d="M8 3v4M16 3v4M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01"/>'),
-gewichte:L('<path d="M7 9.500h10l2.500 10.500h-15z"/><circle cx="12" cy="6.500" r="3"/>'),hak:L('<path d="M5 12.500l4.500 4.500L19 7.500"/>')};
-const STUFE=["#454545","#7c7c7c","#a0a0a0","#cacaca","#fff"];
-// Strava: Läufe direkt von strava.com; Zugang und Zwischenspeicher (höchstens 7 Tage) nur auf dem Gerät
-let sv=lies("strava",null),laufe=lies("laeufe",null);if(laufe&&Date.now()-laufe.stand>7*TAG){laufe=null;localStorage.removeItem("laeufe")}
-const jeTag=l=>{const m=new Map();for(const a of l||[])m.set(a.t,(m.get(a.t)||0)+Math.max(1,Math.round(a.s/60)));return m};let lt=jeTag(laufe?.l);
-const am=u=>{const m=tage[iso(u)]||{};return lt.has(iso(u))?{...m,joggen:lt.get(iso(u))}:m};
-const km=m=>(m/1000).toFixed(1).replace(".",","),zeit=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=String(s%60).padStart(2,"0");return h?`${h}:${String(m).padStart(2,"0")}:${z}`:`${m}:${z}`};
-const letzter=()=>laufe?.l.at(-1),laufsatz=a=>`${zeit(a.s)}${a.m>0?`, ${zeit(a.s/a.m*1000)} pro km`:""}`,tagsatz=a=>{const u=Date.parse(a.t);return u===heute()?"Heute":dat(u,{weekday:"long",day:"numeric",month:"long"})};
-const montag=u=>u-(new Date(u).getUTCDay()+6)%7*TAG;
-const woche=f=>{let z=0;for(let u=montag(heute());u<=heute();u+=TAG)z+=f(am(u));return z};
-const ring=(z,m)=>`<span class="ring"><svg viewBox="0 0 58 58" fill="none" stroke-width="4" aria-hidden="true"><circle cx="29" cy="29" r="26" stroke="#4a4a4a"/>${z?`<circle cx="29" cy="29" r="26" stroke="#fff" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(1,z/m)*100} 200"/>`:""}</svg>${z}</span>`;
-const jahr=()=>Math.max(2027,new Date(heute()).getUTCFullYear());
-const start=()=>{const h=heute(),d=new Date(h),w=aktuell(),p=plan[w%8],id=p.u[0][0],k=woche(m=>!!m.kraft);
-$("wtag").textContent=dat(h,{weekday:"long"});$("datum").textContent=dat(h,{day:"numeric",month:"long"});
-const J=jahr();let ak=0;for(let u=Date.UTC(J,0,1);u<=h;u+=TAG)ak+=summe(am(u));
-$("kacheln").innerHTML=`<button type="button" class="kachel quad" data-z="training" aria-label="Training: ${p.h}, ${k} von 5 diese Woche">${ring(k,5)}<span><b>${p.h}</b><small>${h<START?"Ab 4. Januar":`KW${nr(w)}, ${Math.round(mins(p,!p.l&&d.getUTCDay()===3))} Minuten`}</small></span></button>
-<button type="button" class="kachel quad" data-z="gewichte"><span class="gross">${fmt(kg[id])||"–"}<i>kg</i></span><span><b>Gewicht</b><small>${U[id].n}</small></span></button>
-<button type="button" class="kachel breit" data-z="tage" aria-label="Aktivität ${J}, ${std(ak)}, öffnen"><div class="rz"><b>${J}</b><small>${std(ak)}</small></div>${netz(stufe)}</button>
-<div class="kachel breit schnell" role="group" aria-label="Heute eintragen">${Object.keys(SPORT).map(s=>`<button type="button" data-h="${s}" aria-pressed="${!!am(h)[s]}"><i>${I[s]}</i>${SPORT[s]}</button>`).join("")}${Object.keys(SPORT).map(s=>steller(h,s)).join("")}</div>${letzter()?`<button type="button" class="kachel breit lauf" data-z="tage">${I.joggen}<span><b>Letzter Lauf</b><small>${tagsatz(letzter())}</small></span><span class="gross">${km(letzter().m)}<i>km</i></span></button>`:""}`};
-// Das ganze Jahr als ein Feld: 1. Januar oben links, 31. Dezember unten rechts, 21 Tage je Zeile
-const Z=15.6,stufe=m=>STUFE[stark(summe(m))],netz=f=>{const h=heute(),a=Date.UTC(jahr(),0,1),e=Date.UTC(jahr(),11,31);let c="";
-for(let u=a,i=0;u<=e;u+=TAG,i++){const o=u===h?.7:0;c+=`<rect x="${(i%21*Z+o).toFixed(1)}" y="${(Math.floor(i/21)*Z+o).toFixed(1)}" width="${12.6-2*o}" height="${12.6-2*o}" rx="3.8" fill="${u>h?"#303030":f(am(u))}"${o?' stroke="#fff" stroke-width="1.4"':""}/>`}
-return `<svg class="jahrfeld" viewBox="0 0 ${21*Z-3} ${18*Z-3}" aria-hidden="true">${c}</svg>`};
-const netze=()=>{$("jahr").textContent=jahr();const alle=[];for(let u=Date.UTC(jahr(),0,1);u<=heute();u+=TAG)alle.push(am(u));
-const mo=iso(montag(heute())),wkm=(laufe?.l||[]).filter(a=>a.t>=mo).reduce((z,a)=>z+a.m,0),l=letzter();
-const fuss=sv?.r?`${l?`<div class="sfuss"><span>${tagsatz(l)}: ${km(l.m)} km<br>${laufsatz(l)}</span><a href="https://www.strava.com/activities/${l.id}" target="_blank" rel="noopener">View on Strava</a></div>`:""}<div class="sfuss"><span>${svm||`${km(wkm)} km diese Woche, Powered by Strava`}</span><button type="button" data-st="${svm?"neu":"weg"}">${svm?"Neu verbinden":"Trennen"}</button></div>`:`<div class="sfuss"><span>Läufe selbst holen</span><button type="button" data-st="neu">Mit Strava verbinden</button></div>`;
-const karte=(k,name,f,w,g)=>`<article class="kachel sk"><header>${k?I[k]:I.tage}<div><b>${name}</b><small>${std(w)} diese Woche, ${std(g)} im Jahr</small></div>${k?`<button type="button" class="hak" data-h="${k}" aria-pressed="${!!am(heute())[k]}" aria-label="${name} heute">${I.hak}</button>`:""}</header><button type="button" class="netz" data-k aria-label="${name}: Kalender öffnen">${netz(f)}</button>${k==="joggen"?fuss:""}</article>`;
-$("netze").innerHTML=karte("","Alle Tage",stufe,woche(summe),alle.reduce((z,m)=>z+summe(m),0))+Object.keys(SPORT).map(k=>karte(k,SPORT[k],m=>STUFE[stark(m[k])],woche(m=>m[k]||0),alle.reduce((z,m)=>z+(m[k]||0),0))).join("")};
-const SEITEN={start:"Start",training:"Training",gewichte:"Gewichte"}; // «tage» öffnet die Jahreskachel
-const seite=z=>{for(const k of["start","training","tage","gewichte"])$("s-"+k).hidden=k!==z;$("uhr").hidden=z!=="training";
-$("tabs").innerHTML=Object.keys(SEITEN).map(k=>`<button type="button" data-z="${k}"${k===(z==="tage"?"start":z)?' aria-current="page"':""}>${I[k==="training"?"kraft":k]}${SEITEN[k]}</button>`).join("");scrollTo(0,0)};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-z],[data-h],[data-k],[data-d]");if(!b)return;const d=b.dataset;
-if(d.z){if(d.z==="training"&&b.classList.contains("kachel")&&n!==aktuell()){n=aktuell();zeige()}seite(d.z);$("tabs").querySelector("[aria-current]").focus({preventScroll:true})}
-else if(d.d){const w=$("tage").open?$("tage"):$("kacheln"),alt=tage[iso(+d.t)]?.[d.g]||0,neu=d.d>0?Math.floor(alt/15)*15+15:Math.ceil(alt/15)*15-15;trag(+d.t,d.g,Math.min(480,Math.max(0,neu)));if($("tage").open)kalender();w.querySelector(`[data-g="${d.g}"][data-d="${d.d}"]`)?.focus({preventScroll:true})}
-else if(d.h){const o=b.closest("section").id;trag(heute(),d.h,b.getAttribute("aria-pressed")!=="true"&&wieLang(heute(),d.h));$(o).querySelector(`[data-h="${d.h}"]`).focus({preventScroll:true});$(o).querySelector(`[data-g="${d.h}"]`)?.parentElement.scrollIntoView({block:"nearest",behavior:"smooth"})}
-else auf()});
-// Strava: Verbinden, Zugang erneuern, Läufe holen
-let svm="",laeuft=false;const HIER=location.origin+location.pathname.replace(/index\.html$/,"");
-const token=async o=>{const a=await fetch("https://www.strava.com/oauth/token",{method:"POST",body:new URLSearchParams({client_id:sv.id,client_secret:sv.g,...o})});if(!a.ok)throw Error(a.status);const j=await a.json();Object.assign(sv,{a:j.access_token,r:j.refresh_token,bis:j.expires_at*1000});merke("strava",sv)};
-const holen=async jetzt=>{if(!sv?.r||laeuft||(!jetzt&&laufe&&Date.now()-laufe.stand<3e5))return;laeuft=true;
-try{if(sv.bis<Date.now()+6e4)await token({grant_type:"refresh_token",refresh_token:sv.r});
-const l=[];for(let s=1;s<9;s++){const a=await fetch(`https://www.strava.com/api/v3/athlete/activities?per_page=200&page=${s}&after=${Math.floor((heute()-365*TAG)/1000)}`,{headers:{Authorization:"Bearer "+sv.a}});if(!a.ok)throw Error(a.status);const j=await a.json();
-for(const x of j)if(/Run$/.test(x.sport_type||x.type))l.push({id:x.id,t:x.start_date_local.slice(0,10),m:x.distance,s:x.moving_time});if(j.length<200)break}
-if(!sv)return;l.sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:a.id-b.id);laufe={stand:Date.now(),l};lt=jeTag(l);merke("laeufe",laufe);svm=""}
-catch(e){if(/^40[013]$/.test(e.message))svm="Strava hat den Zugang abgelehnt."}finally{laeuft=false}
-start();netze()};
-const sdialog=m=>{$("sdom").textContent=location.hostname;$("sid").value=sv?.id||"";$("sgeheim").value=sv?.g||"";$("smeld").textContent=m||"";if(!$("strava").open)$("strava").showModal();$("stitel").focus()};
-const einloesen=async q=>{const c=q.get("code");if(!sv||!sv.z||q.get("state")!==sv.z){sdialog("Diese Zusage gehört nicht zu dieser App. Tipp nochmals auf Verbinden.");return}
-if(!c||!/activity:read/.test(q.get("scope")||"")){sdialog("Strava hat keinen Zugriff auf deine Aktivitäten erlaubt. Tipp nochmals auf Verbinden und lass das Häkchen stehen.");return}
-try{await token({grant_type:"authorization_code",code:c});delete sv.z;merke("strava",sv);$("sadr").value="";$("strava").close();seite("tage");holen(true)}catch(e){sdialog(/^\d/.test(e.message)?"Strava hat die Angaben abgelehnt. Prüf Client-ID und Client-Secret.":"Keine Verbindung zu Strava. Versuch es mit Internet nochmals.")}};
-$("slos").addEventListener("click",()=>{const id=$("sid").value.trim(),g=$("sgeheim").value.trim();if(!/^\d+$/.test(id)||!/^[0-9a-f]{40}$/i.test(g)){$("smeld").textContent="Die Client-ID besteht nur aus Ziffern, das Client-Secret aus 40 Zeichen.";return}
-sv={...(sv?.id===id?sv:{}),id,g,z:crypto.randomUUID()};merke("strava",sv);location.href="https://www.strava.com/oauth/authorize?"+new URLSearchParams({client_id:id,redirect_uri:HIER,response_type:"code",approval_prompt:"auto",scope:"activity:read_all",state:sv.z})});
-$("sadr").addEventListener("change",e=>{try{einloesen(new URL(e.target.value.trim()).searchParams)}catch{$("smeld").textContent="Das ist keine vollständige Adresse."}});
-$("szu").addEventListener("click",()=>$("strava").close());
-$("netze").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;if(b.dataset.st==="neu")return sdialog();
-fetch("https://www.strava.com/oauth/deauthorize",{method:"POST",headers:{Authorization:"Bearer "+sv.a}}).catch(()=>{});sv=laufe=null;svm="";lt=new Map();localStorage.removeItem("strava");localStorage.removeItem("laeufe");start();netze()});
 // Runden und Pausenuhr; hält auch, wenn die Seite neu lädt
 let t=lies("training",null);if(!t||t.tag!==heute())t=null;
 let ton=null,sperre=null;
@@ -330,7 +183,7 @@ const [a,k,c]=!t?[]:fertig?[`Fertig in ${Math.max(1,Math.round((t.ende-t.an)/6e4
 $("uhr").classList.toggle("bereit",!t);
 $("uhr").innerHTML=t?`<div class="punkte" role="group" aria-label="Runden">${Array.from({length:r},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="Runde ${i+1}" aria-pressed="${i<f}"></button>`).join("")}</div><div class="zeile${c==="weiter"?" pause":""}"><strong>${a}</strong><button type="button" class="los" data-c="${c}">${k}</button></div>`:`<button type="button" class="los" data-c="start">Training starten</button>`};
 const sichern=()=>{merke("training",t);uhr()};
-const stelle=f=>{const auf=f>t.f;t.f=f;t.bis=auf&&f<t.r?Date.now()+PAUSE*1000:0;if(f>=t.r){t.ende=Date.now();const m=Math.round((t.ende-t.an)/6e4);trag(t.tag,"kraft",m<15||m>180?Math.round(mins(x(),mittwoch())):m)}};
+const stelle=f=>{const auf=f>t.f;t.f=f;t.bis=auf&&f<t.r?Date.now()+PAUSE*1000:0;if(f>=t.r)t.ende=Date.now()};
 $("uhr").addEventListener("click",e=>{const p=e.target.closest("[data-p]"),k=e.target.closest("[data-c]");if(!p&&!k)return;
 const c=k?.dataset.c;
 if(c==="neu"){t=null;sperre?.release?.();sichern();$("uhr").querySelector(".los").focus({preventScroll:true});return}
@@ -339,15 +192,15 @@ if(!t)t={tag:heute(),an:Date.now(),r:runden(x(),mittwoch()),f:0,bis:0};
 if(p){const i=+p.dataset.p;stelle(t.f===i?i-1:i)}else if(c==="fertig")stelle(t.f+1);else if(c==="weiter")t.bis=0;
 sichern();$("uhr").querySelector(p?`[data-p="${p.dataset.p}"]`:".los")?.focus({preventScroll:true})});
 setInterval(()=>{if(!t?.bis)return;const r=Math.ceil((t.bis-Date.now())/1000);if(r<=0){t.bis=0;if(r>-5)piep();sichern()}else{const s=document.querySelector(".pause strong");if(s)s.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`}},250);
-zeige();start();netze();seite(t&&t.f<t.r?"training":"start");
-{const q=new URLSearchParams(location.search);if(q.has("state")){if(sv?.z===q.get("state")){history.replaceState(null,"",HIER);einloesen(q)}else sdialog("Kopier die Adresse dieser Seite und füg sie in der App auf dem Homebildschirm ein.")}else holen()}
+zeige();
+try{localStorage.removeItem("strava");localStorage.removeItem("laeufe")}catch{} // Zugang aus Fassung 7 bis 10 entfernen
 // Offline und Aktualisierung: beim Öffnen und bei jeder Rückkehr nach neuer Fassung schauen
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const VERSION=document.querySelector("meta[name=version]").content;let tag=heute();
 const schau=async()=>{if(document.hidden)return;
-if(tag!==heute()){location.reload();return}holen();
+if(tag!==heute()){location.reload();return}
 try{const h=await(await fetch("index.html",{cache:"no-cache"})).text(),v=h.match(/name="version" content="([^"]+)"/)?.[1];
-if(v&&v!==VERSION&&sessionStorage.neu!==v&&!document.activeElement?.matches("input")&&!$("strava").open){sessionStorage.neu=v;location.reload()}}catch{}};
+if(v&&v!==VERSION&&sessionStorage.neu!==v&&!document.activeElement?.matches("input")){sessionStorage.neu=v;location.reload()}}catch{}};
 document.addEventListener("visibilitychange",()=>{schau();if(!document.hidden&&t&&t.f<t.r)navigator.wakeLock?.request("screen").then(w=>sperre=w).catch(()=>{})});schau();
 }
 </script></body></html>

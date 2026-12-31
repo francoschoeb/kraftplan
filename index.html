@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="4">
+<meta name="version" content="5">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -29,7 +29,23 @@ button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px
 .kw span{text-align:center;font-size:20px;font-weight:300;color:#8d8d8d}.kw span:first-child{font-size:16px}
 .kw .jetzt{font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 .kw .jetzt::after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:#fff;margin:0 auto}
-.kopf{padding:26px 16px 30px;text-align:center}
+.heute{display:flex;align-items:center;gap:9px;margin:14px auto 0;min-height:44px;padding:0 18px;border-radius:99px;background:#ffffff2e;font-size:16px}
+.heute svg{width:15px;height:15px;fill:#fff}
+/* Aktive Tage: je heller, desto mehr Einheiten */
+dialog{border:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:#0a0a0a url(licht.jpg) center/cover;padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+#monat:focus{outline:none}dialog>*{max-width:576px;margin:0 auto}dialog>.los{display:block;width:100%;height:58px;font-size:18px;margin-top:20px}
+html:has(dialog[open]){overflow:hidden}
+.mkopf{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:10px 6px 6px;text-align:center}.mkopf h2{font-size:26px;font-weight:300;letter-spacing:-.02em}
+.mkopf button{height:48px;display:grid;place-items:center;border-radius:99px}.mkopf i{width:10px;height:10px;border:solid #fff;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}.mkopf button:last-child i{transform:rotate(225deg)}.mkopf button:disabled{opacity:.25}
+.gitter{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:4px 8px 18px;text-align:center}.gitter span{font-size:14px;color:var(--ink2);padding:4px 0}
+.gitter button{height:46px;border-radius:15px;font-variant-numeric:tabular-nums;background:#1b1b1b}
+.gitter button:disabled{background:none;color:#8d8d8d;cursor:default}
+.gitter .s1{background:#606060}.gitter .s2{background:#969696;color:#000}.gitter .s3{background:#cbcbcb;color:#000}.gitter .s4{background:#fff;color:#000}
+.gitter [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:4px}.gitter [aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+#tagname{font-size:17px;font-weight:400;padding:14px 0 6px}
+#sport button{width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:20px;font-weight:300}#sport small{display:block;font-size:14px;font-weight:400;color:var(--ink2)}
+#sport i{width:30px;height:30px;border-radius:50%;border:1.5px solid #ffffffb3;display:grid;place-items:center}#sport [aria-pressed=true] i{background:#fff;border-color:#fff}#sport [aria-pressed=true] i::after{content:"";width:6px;height:12px;border:solid #111;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.kopf{padding:20px 16px 30px;text-align:center}
 h1{font-size:clamp(34px,9.4vw,46px);line-height:1.08;font-weight:300;letter-spacing:-.025em;text-wrap:balance;margin:0 0 6px}
 .kopf p+p{margin-top:8px}.kopf p{color:var(--ink2);text-wrap:pretty}
 /* Übungen */
@@ -69,6 +85,7 @@ summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:
 <main class="seite">
 <div class="haus">
 <nav class="kw" id="kw" aria-label="Kalenderwoche wählen"></nav>
+<button type="button" class="heute" id="heute" aria-haspopup="dialog"></button>
 <header class="kopf" id="kopf"></header>
 <div class="feld" id="liste"></div></div>
 <div class="haus"><div class="feld">
@@ -92,6 +109,11 @@ summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:
 <li><b>Nackentraining</b> macht den Nacken stärker. Dass es Verletzungen verhindert, ist nicht bewiesen. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7838928/">Übersicht 2021</a></li></ul>
 <p>Übungswahl, Rundenzahl, Pausenlänge, Reserve und leichte Woche sind bewährte Trainingspraxis, kein direktes Studienergebnis. Üben ohne Partner ersetzt kein Mattentraining: Reaktion, Timing und Gegendruck lernst du nur mit einem Gegner.</p></div></details>
 </div></div></main>
+<dialog id="tage" aria-labelledby="monat"><div class="haus">
+<div class="mkopf"><button type="button" data-m="-1" aria-label="Vorheriger Monat"><i></i></button><h2 id="monat" tabindex="-1" aria-live="polite"></h2><button type="button" data-m="1" aria-label="Nächster Monat"><i></i></button></div>
+<div class="gitter" id="gitter"></div>
+<div class="feld"><h3 id="tagname"></h3><div id="sport"></div></div>
+</div><button type="button" class="los" id="zu">Schliessen</button></dialog>
 <div class="uhr" id="uhr"></div>
 <script>
 {
@@ -169,6 +191,26 @@ const geh=m=>{if(m<0||m>LETZTE||m===n)return;n=m;zeige();$("kw").querySelector("
 $("kw").addEventListener("click",e=>{const k=e.target.closest("[data-n]");if(k)geh(+k.dataset.n)});
 $("kw").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")geh(n-1);if(e.key==="ArrowRight")geh(n+1)});
 let wx=null;$("kw").addEventListener("pointerdown",e=>wx=e.clientX);addEventListener("pointerup",e=>{if(wx==null)return;const d=e.clientX-wx;wx=null;if(Math.abs(d)>35)geh(n+(d<0?1:-1))});
+// Aktive Tage: {"2027-01-04":["kraft","bjj"]}, nur auf dem Gerät
+const SPORT={kraft:"Kraft",bjj:"BJJ",wrestling:"Wrestling",joggen:"Joggen"},tage=lies("tage",{});
+const iso=u=>new Date(u).toISOString().slice(0,10);
+let mon=0,tagw=heute();
+$("heute").innerHTML='<svg viewBox="0 0 15 15" aria-hidden="true"><rect width="6.5" height="6.5" rx="2"/><rect x="8.5" width="6.5" height="6.5" rx="2" opacity=".35"/><rect y="8.5" width="6.5" height="6.5" rx="2" opacity=".6"/><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="2"/></svg>'+dat(heute(),{weekday:"long",day:"numeric",month:"long"});
+$("heute").setAttribute("aria-label",$("heute").textContent+", aktive Tage öffnen");
+const trag=(u,k,an)=>{const m=new Set(tage[iso(u)]||[]);an?m.add(k):m.delete(k);if(m.size)tage[iso(u)]=[...m];else delete tage[iso(u)];merke("tage",tage);navigator.storage?.persist?.()};
+const kalender=()=>{const h=new Date(heute()),a=Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon,1),e=Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon+1,0),name=dat(a,{month:"long"});
+$("monat").textContent=dat(a,{month:"long",year:"numeric"});document.querySelector('[data-m="1"]').disabled=mon>=0;
+let g=["Mo","Di","Mi","Do","Fr","Sa","So"].map(d=>`<span>${d}</span>`).join("")+"<b></b>".repeat((new Date(a).getUTCDay()+6)%7);
+for(let u=a;u<=e;u+=TAG){const m=tage[iso(u)]||[];g+=`<button type="button" data-u="${u}" class="s${Math.min(4,m.length)}" aria-pressed="${u===tagw}"${u===heute()?' aria-current="date"':""}${u>heute()?" disabled":""} aria-label="${dat(u,{weekday:"long",day:"numeric",month:"long"})}: ${m.map(k=>SPORT[k]).join(", ")||"nichts eingetragen"}">${new Date(u).getUTCDate()}</button>`}
+$("gitter").innerHTML=g;$("tagname").textContent=dat(tagw,{weekday:"long",day:"numeric",month:"long"});
+$("sport").innerHTML=Object.keys(SPORT).map(k=>{let z=0;for(let u=a;u<=e;u+=TAG)z+=(tage[iso(u)]||[]).includes(k);return `<button type="button" data-s="${k}" aria-pressed="${(tage[iso(tagw)]||[]).includes(k)}"><span>${SPORT[k]}<small>${z} Mal im ${name}</small></span><i></i></button>`}).join("")};
+$("heute").addEventListener("click",()=>{mon=0;tagw=heute();kalender();$("tage").showModal();$("monat").focus();$("tage").scrollTop=0});
+$("zu").addEventListener("click",()=>$("tage").close());
+$("tage").addEventListener("click",e=>{const b=e.target.closest("[data-m],[data-u],[data-s]");if(!b||b.disabled)return;const d=b.dataset;let ziel;
+if(d.m){mon+=+d.m;const h=new Date(heute());tagw=Math.min(heute(),Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon+1,0))}
+else if(d.u){tagw=+d.u;ziel=`[data-u="${d.u}"]`}
+else{trag(tagw,d.s,b.getAttribute("aria-pressed")!=="true");ziel=`[data-s="${d.s}"]`}
+kalender();if(ziel)$("tage").querySelector(ziel).focus({preventScroll:true})});
 // Runden und Pausenuhr; hält auch, wenn die Seite neu lädt
 let t=lies("training",null);if(!t||t.tag!==heute())t=null;
 let ton=null,sperre=null;
@@ -181,7 +223,7 @@ const [a,k,c]=!t?[]:fertig?[`Fertig in ${Math.max(1,Math.round((t.ende-t.an)/6e4
 $("uhr").classList.toggle("bereit",!t);
 $("uhr").innerHTML=t?`<div class="punkte" role="group" aria-label="Runden">${Array.from({length:r},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="Runde ${i+1}" aria-pressed="${i<f}"></button>`).join("")}</div><div class="zeile${c==="weiter"?" pause":""}"><strong>${a}</strong><button type="button" class="los" data-c="${c}">${k}</button></div>`:`<button type="button" class="los" data-c="start">Training starten</button>`};
 const sichern=()=>{merke("training",t);uhr()};
-const stelle=f=>{const auf=f>t.f;t.f=f;t.bis=auf&&f<t.r?Date.now()+PAUSE*1000:0;if(f>=t.r)t.ende=Date.now()};
+const stelle=f=>{const auf=f>t.f;t.f=f;t.bis=auf&&f<t.r?Date.now()+PAUSE*1000:0;if(f>=t.r){t.ende=Date.now();trag(t.tag,"kraft",true)}};
 $("uhr").addEventListener("click",e=>{const p=e.target.closest("[data-p]"),k=e.target.closest("[data-c]");if(!p&&!k)return;
 const c=k?.dataset.c;
 if(c==="neu"){t=null;sperre?.release?.();sichern();$("uhr").querySelector(".los").focus({preventScroll:true});return}

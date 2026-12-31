@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="12">
+<meta name="version" content="13">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -90,22 +90,23 @@ rueckenstrecker:{n:"Rückenstrecker",w:"Auf der Schrägbank, nur bis zur geraden
 rumaenisch:{n:"Rumänisches Kreuzheben",w:"Hüfte weit zurück, Knie leicht gebeugt, Stange nah am Bein, Rücken gerade.",e:"Einbeinig mit Kurzhanteln, 6 je Seite",b:"beine",s:30,g:"Stange und Scheiben",f:"romanian-deadlift"},
 untergriff:{n:"Klimmzug im Untergriff mit Gewicht",w:"Handflächen zu dir.",e:"Ohne Gewicht, 4 s absenken",b:"ziehen",s:20,g:"im Rucksack",f:"chin-up",h:"Foto ohne Rucksack."},
 bodendruecken:{n:"Bodendrücken",w:"Rückenlage am Boden, beide Kurzhanteln hochdrücken.",e:"Liegestütz mit Rucksack",b:"druecken",s:30,g:"je Kurzhantel",f:"dumbbell-floor-press",h:"Foto mit einem Arm, du drückst beide gleichzeitig."},
-split:{n:"Bulgarian Split Squat",w:"Hinterer Fuss auf der Bank, Kurzhanteln in den Händen, tief gehen.",e:"Ausfallschritt rückwärts",b:"beine",s:60,g:"je Kurzhantel",f:"split-squat-with-dumbbells"}};
-// u: [Übung, Wiederholungen, Einheit, andere Ausführung]; l = leichte Woche
-const W="Wdh.",J="je Seite",M="maximal",leicht=(k,p)=>[["kniebeuge_kh","8",W],["klimmzug","5",W,k],["liegestuetz","10",W,p],["rueckenstrecker","10",W]];
+split:{n:"Bulgarian Split Squat",w:"Hinterer Fuss auf der Bank, Kurzhanteln in den Händen, tief gehen.",e:"Ausfallschritt rückwärts",b:"beine",s:60,g:"je Kurzhantel",f:"split-squat-with-dumbbells"},
+umsetzen_druecken:{n:"Umsetzen und Drücken",w:"Stange in einem Zug vom Boden auf die Schultern, dann über den Kopf. Bauch und Gesäss fest. Jede Wiederholung beginnt am Boden.",e:"Einarmig mit Kurzhantel, 4 je Seite",b:"druecken",s:30,g:"Stange und Scheiben",f:"clean-and-press"},
+ausfallschritt:{n:"Ausfallschritt",w:"Stange nach dem letzten Drücken im Nacken oder vorne auf den Schultern lassen. Grosser Schritt, hinteres Knie knapp über den Boden. Gleiches Gewicht wie beim Umsetzen.",e:"Mit Kurzhantel vor der Brust",b:"beine",s:40,g:"Stange und Scheiben",f:"barbell-lunge"},
+rudern_stange:{n:"Vorgebeugtes Rudern",w:"Oberkörper weit vorbeugen, Rücken gerade, Stange zum Bauch ziehen. Gleiches Gewicht wie beim Umsetzen.",e:"Einarmig mit Kurzhantel, 6 je Seite",b:"ziehen",s:25,g:"Stange und Scheiben",f:"bent-over-barbell-row"},
+kreuzheben_einbein:{n:"Einbeiniges Kreuzheben",w:"Ein Bein geht gestreckt nach hinten, Rücken gerade, Stange nah am Standbein. Gleiches Gewicht wie beim Umsetzen, oder leichter, wenn du wackelst.",e:"Mit Kurzhantel, eine Hand an der Wand",b:"beine",s:50,g:"Stange und Scheiben",f:"one-legged-deadlift",h:"Foto mit Kugelhantel, du nimmst die Langhantel."},
+druecken_einarmig:{n:"Einarmig stehend drücken",w:"Kurzhantel von der Schulter gerade über den Kopf. Bauch fest, nicht zur Seite lehnen.",e:"Liegestütz mit Rucksack, 8 Wiederholungen",b:"druecken",s:45,g:"Kurzhantel",f:"one-arm-shoulder-press"},
+beinheben:{n:"Beinheben im Hang",w:"An der Klimmzugstange hängen, Beine ohne Schwung anheben, langsam senken.",e:"Knie statt Beine anheben",b:"rumpf",s:25,f:"hanging-leg-raise"}};
+// u: [Übung, Wiederholungen, Einheit, andere Ausführung]; die Reihe beginnt nach der letzten Woche von vorn
+const W="Wdh.",J="je Seite",M="maximal";
 const plan=[
-{h:"Kreuzheben",a:"Langhantel, Kurzhanteln, Bank, Rucksack, Boxsack",u:[["kreuzheben","3",W],["klimmzug_gewicht","4",W],["bankdruecken","6",W],["boxsack","20 s",M]]},
-{h:"Zercher-Kniebeuge",a:"Langhantel, Kurzhanteln, zwei Handtücher",u:[["zercher","4",W],["handtuch","5",W],["schulter","5",W],["koffer","30 s",J]]},
-{h:"Umsetzen und Beugen",a:"Langhantel, Kurzhantel, Bank, Rucksack, Boxsack",u:[["umsetzen","1+3",W],["rudern","6",J],["liegestuetz_gewicht","8",W],["boxsack","20 s",M]]},
-{h:"Leichte Woche",l:1,a:"Kurzhantel, Rückenstrecker-Bank",u:leicht()},
-{h:"Rumänisches Kreuzheben",a:"Langhantel, Kurzhanteln, Rucksack, Boxsack",u:[["rumaenisch","5",W],["untergriff","4",W],["bodendruecken","6",W],["boxsack","20 s",M]]},
-{h:"Split Squat",a:"Kurzhanteln, Bank, zwei Handtücher",u:[["split","5",J],["handtuch","5",W],["schulter","5",W],["koffer","30 s",J]]},
-{h:"Kreuzheben schwer",a:"Langhantel, Kurzhanteln, Bank, Rucksack, Boxsack",u:[["kreuzheben","2",W,"Mehr Gewicht als in der ersten Woche, gleich sauber."],["klimmzug_gewicht","3",W],["bankdruecken","4",W],["boxsack","20 s",M]]},
-{h:"Leicht und Test",l:1,t:"Am Freitag in der ersten Runde: Klimmzüge und Liegestütze so viele wie möglich.",a:"Kurzhantel, Rückenstrecker-Bank",u:leicht("Am Freitag in der ersten Runde so viele wie möglich. Zahl aufschreiben.","Am Freitag in der ersten Runde so viele wie möglich. Zahl aufschreiben.")}];
-const PAUSE=120,AUFW=8,WECHSEL=20;
-const dauer=x=>x.u.reduce((a,u)=>a+U[u[0]].s,0)+3*WECHSEL+PAUSE;
-const runden=(x,mi)=>x.l?5:Math.floor((32*60+PAUSE)/dauer(x)+.3)-(mi?2:0);
-const mins=(x,mi)=>AUFW+(runden(x,mi)*dauer(x)-PAUSE)/60;
+{h:"Ausheben",u:[["zercher","5",W],["klimmzug_gewicht","4",W],["druecken_einarmig","5",J],["beinheben","8",W]]},
+{h:"Eine Stange",u:[["umsetzen_druecken","4",W],["ausfallschritt","5",J],["rudern_stange","8",W],["boxsack","20 s",M]]},
+{h:"Umsetzen und Beugen",u:[["umsetzen","1+3",W],["untergriff","4",W],["kreuzheben_einbein","5",J],["liegestuetz_gewicht","8",W]]},
+{h:"Leichte Woche",u:[["kniebeuge_kh","8",W],["klimmzug","5",W],["liegestuetz","10",W],["rueckenstrecker","10",W]]}];
+const RUNDEN=5,PAUSE=120,AUFW=8,WECHSEL=20;
+const dauer=x=>x.u.reduce((a,u)=>a+U[u[0]].s,0)+(x.u.length-1)*WECHSEL+PAUSE;
+const mins=x=>AUFW+(RUNDEN*dauer(x)-PAUSE)/60;
 /*ENDE*/
 const $=id=>document.getElementById(id),TAG=864e5;
 const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},merke=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
@@ -116,8 +117,7 @@ const aktuell=()=>Math.min(LETZTE,Math.max(0,Math.floor((heute()-START)/TAG/7)))
 const nr=n=>{const d=new Date(START+n*7*TAG+3*TAG);return 1+Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/TAG/7)};
 const dat=(t,o)=>new Intl.DateTimeFormat("de-CH",{timeZone:"UTC",...o}).format(t);
 let n=aktuell();
-const x=()=>plan[n%8];
-const mittwoch=()=>n===aktuell()&&heute()>=START&&new Date().getDay()===3&&!x().l;
+const x=()=>plan[n%plan.length];
 // Gewichte liegen auf dem Gerät (localStorage)
 const kg=lies("gewichte",{});
 const fmt=v=>v==null?"":String(v).replace(".",",");
@@ -135,9 +135,9 @@ const sack=`<svg viewBox="0 0 320 170" role="img" aria-label="Skizze: Person umk
 const bild=f=>`<img loading="lazy" alt="" src="bilder/${f}.jpg">`;
 const zeige=()=>{
 $("kw").innerHTML=[-2,-1,0,1,2].map(d=>{const m=n+d;return m<0||m>LETZTE?`<span aria-hidden="true">${nr(m)}</span>`:`<button type="button" data-n="${m}" aria-label="Kalenderwoche ${nr(m)}"${d?"":' class="jetzt" aria-current="true"'}>${d?"":"KW"}${nr(m)}</button>`}).join("");
-const mo=START+n*7*TAG,mi=mittwoch(),r=runden(x(),mi),wo=heute()<START&&!n?"Startet am Montag, 4. Januar":(n===aktuell()?"Diese Woche, ":"")+dat(mo,{day:"numeric",month:"long"})+" bis "+dat(mo+4*TAG,{day:"numeric",month:"long"});
+const mo=START+n*7*TAG,wo=heute()<START&&!n?"Startet am Montag, 4. Januar":(n===aktuell()?"Diese Woche, ":"")+dat(mo,{day:"numeric",month:"long"})+" bis "+dat(mo+6*TAG,{day:"numeric",month:"long"});
 $("wtag").textContent=dat(heute(),{weekday:"long",day:"numeric",month:"long"});
-$("kopf").innerHTML=`<h1>${x().h}</h1><p>${r} Runden, ${Math.round(mins(x(),mi))} Minuten</p>${x().t?`<p>${x().t}</p>`:""}`;
+$("kopf").innerHTML=`<h1>${x().h}</h1><p>${RUNDEN} Runden, ${Math.round(mins(x()))} Minuten</p>`;
 $("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><div class="kg"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span>${w} ${ein}</span></button>${u.g?st(id):""}</div><div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p><p class="neben">${u.g?`Gewicht: ${u.g}. `:""}Ersatz: ${u.e}.</p></div></article>`}).join("");
 uhr()};
 $("liste").addEventListener("click",e=>{const k=e.target.closest(".auf");if(!k)return;const a=k.getAttribute("aria-expanded")!=="true";k.setAttribute("aria-expanded",a);$(k.getAttribute("aria-controls")).hidden=!a});
@@ -151,7 +151,7 @@ let ton=null,sperre=null;
 const piep=()=>{try{for(const [i,f] of [[0,660],[.22,880]]){const o=ton.createOscillator(),g=ton.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ton.currentTime+i);g.gain.exponentialRampToValueAtTime(.001,ton.currentTime+i+.2);o.connect(g).connect(ton.destination);o.start(ton.currentTime+i);o.stop(ton.currentTime+i+.2)}}catch{}try{navigator.vibrate?.([200,100,200])}catch{}};
 const wach=async()=>{try{ton??=new AudioContext();ton.resume()}catch{}try{sperre=await navigator.wakeLock.request("screen")}catch{}};
 const uhr=()=>{
-const mi=mittwoch(),r=t?.r??runden(x(),mi),f=t?.f??0,rest=t?.bis?Math.ceil((t.bis-Date.now())/1000):0;
+const r=t?.r??RUNDEN,f=t?.f??0,rest=t?.bis?Math.ceil((t.bis-Date.now())/1000):0;
 const fertig=t&&f>=r;
 const [a,k,c]=!t?[]:fertig?[`Fertig in ${Math.max(1,Math.round((t.ende-t.an)/6e4))} Minuten`,"Schliessen","neu"]:rest>0?[`${Math.floor(rest/60)}:${String(rest%60).padStart(2,"0")}`,"Weiter","weiter"]:[`Runde ${f+1} von ${r}`,"Runde fertig","fertig"];
 $("uhr").classList.toggle("bereit",!t);
@@ -162,7 +162,7 @@ $("uhr").addEventListener("click",e=>{const p=e.target.closest("[data-p]"),k=e.t
 const c=k?.dataset.c;
 if(c==="neu"){t=null;sperre?.release?.();sichern();$("uhr").querySelector(".los").focus({preventScroll:true});return}
 wach();
-if(!t)t={tag:heute(),an:Date.now(),r:runden(x(),mittwoch()),f:0,bis:0};
+if(!t)t={tag:heute(),an:Date.now(),r:RUNDEN,f:0,bis:0};
 if(p){const i=+p.dataset.p;stelle(t.f===i?i-1:i)}else if(c==="fertig")stelle(t.f+1);else if(c==="weiter")t.bis=0;
 sichern();$("uhr").querySelector(p?`[data-p="${p.dataset.p}"]`:".los")?.focus({preventScroll:true})});
 setInterval(()=>{if(!t?.bis)return;const r=Math.ceil((t.bis-Date.now())/1000);if(r<=0){t.bis=0;if(r>-5)piep();sichern()}else{const s=document.querySelector(".pause strong");if(s)s.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`}},250);

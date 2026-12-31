@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="7">
+<meta name="version" content="8">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -35,12 +35,13 @@ button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px
 .kacheln{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kachel{position:relative;border-radius:32px;background:linear-gradient(170deg,#2a2a2a,#191919 45%,#1c1c1c);text-align:left;display:block;width:100%;padding:18px}
 .kachel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(165deg,#ffffff8c,#ffffff24 35%,#ffffff14 65%,#ffffff40);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.breit{grid-column:1/-1}.quad{min-height:172px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.breit{grid-column:1/-1}.quad{min-height:146px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .kachel b{display:block;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-.01em}.kachel small{display:block;font-size:14.5px;color:#b4b4b4;margin-top:3px}
 .ring{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .gross{font-size:40px;line-height:58px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.gross i{font:400 17px/1 inherit;font-style:normal;font-size:17px;font-weight:400;letter-spacing:0;color:#b4b4b4;margin-left:5px}
-.monate{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center;font-size:15px}.monate svg{display:block;width:100%;margin-top:8px;overflow:visible}
-.rz{display:flex;align-items:center;gap:14px;margin-top:16px}
+.monate{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 15px;font-size:13px;color:#b4b4b4;margin-top:14px}.monate svg{display:block;width:100%;margin-top:5px;overflow:visible}
+.rz{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.rz small{margin:0}
+.zur{width:44px;height:44px;margin:0 2px 0 -8px;display:grid;place-items:center;border-radius:99px;align-self:center;flex:none}.zur svg{width:26px;height:26px}.zur+h1{flex:1}
 .schnell{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 8px 12px}.schnell button{display:grid;justify-items:center;gap:7px;font-size:14px}
 .schnell i,.hak{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#343434}.schnell svg,.sk header>svg{flex:none;width:26px;height:26px}
 .schnell [aria-pressed=true] i,.hak[aria-pressed=true]{background:#fff;color:#111}
@@ -55,7 +56,8 @@ svg.l{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 #strava .kachel{display:grid;gap:16px;padding:22px 20px}#strava h2{font-size:26px;font-weight:400}#strava ol{margin:0;padding-left:22px;display:grid;gap:10px}#strava label{display:grid;gap:6px;font-size:15px;color:#b4b4b4}
 #strava input{height:50px;border-radius:16px;padding:0 14px;background:#0009;color:#fff;font-size:17px;width:100%}#strava .los{width:100%;height:58px;font-size:18px}#smeld:empty{display:none}#strava code{font:inherit;color:#fff;font-weight:600;overflow-wrap:anywhere}#strava .still{min-height:44px;color:#dedede}
 /* Leiste unten */
-.tabs{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));height:70px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:99px;background:#171717e0;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff40,0 16px 44px #000000b3}
+.netz svg+svg{margin-top:12px}
+.tabs{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));height:70px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:99px;background:#171717e0;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff40,0 16px 44px #000000b3}
 .tabs button{display:grid;place-content:center;justify-items:center;gap:3px;border-radius:99px;font-size:12px;color:#a8a8a8}.tabs svg{width:24px;height:24px}.tabs [aria-current]{color:#fff;background:#ffffff1f}
 /* Aktive Tage: je heller, desto mehr Einheiten */
 dialog{border:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:linear-gradient(#050505bf,#050505e6),#0a0a0a url(licht.jpg) center/cover;padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
@@ -134,7 +136,7 @@ summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:
 <li><b>Nackentraining</b> macht den Nacken stärker. Dass es Verletzungen verhindert, ist nicht bewiesen. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7838928/">Übersicht 2021</a></li></ul>
 <p>Übungswahl, Rundenzahl, Pausenlänge, Reserve und leichte Woche sind bewährte Trainingspraxis, kein direktes Studienergebnis. Üben ohne Partner ersetzt kein Mattentraining: Reaktion, Timing und Gegendruck lernst du nur mit einem Gegner.</p></div></details>
 </div></div></section>
-<section id="s-tage" hidden><div class="titel"><h1>Aktivität</h1></div><div id="netze"></div></section>
+<section id="s-tage" hidden><div class="titel"><button type="button" class="zur" data-z="start" aria-label="Zurück zum Start"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><h1>Aktivität</h1><p id="jahr"></p></div><div id="netze"></div></section>
 <section id="s-gewichte" hidden><div class="titel"><h1>Gewichte</h1></div><div class="kachel"><div class="alle" id="alle"></div><p class="neben" id="status" role="status">Bleiben auf diesem Gerät gespeichert.</p></div></section></main>
 <dialog id="tage" aria-labelledby="monat"><div class="haus">
 <div class="mkopf"><button type="button" data-m="-1" aria-label="Vorheriger Monat"><i></i></button><h2 id="monat" tabindex="-1" aria-live="polite"></h2><button type="button" data-m="1" aria-label="Nächster Monat"><i></i></button></div>
@@ -264,28 +266,30 @@ const letzter=()=>laufe?.l.at(-1),laufsatz=a=>`${zeit(a.s)}${a.m>0?`, ${zeit(a.s
 const montag=u=>u-(new Date(u).getUTCDay()+6)%7*TAG;
 const woche=f=>{let z=0;for(let u=montag(heute());u<=heute();u+=TAG)z+=f(am(u));return z};
 const ring=(z,m)=>`<span class="ring"><svg viewBox="0 0 58 58" fill="none" stroke-width="4" aria-hidden="true"><circle cx="29" cy="29" r="26" stroke="#4a4a4a"/>${z?`<circle cx="29" cy="29" r="26" stroke="#fff" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(1,z/m)*100} 200"/>`:""}</svg>${z}</span>`;
-const start=()=>{const h=heute(),d=new Date(h),w=aktuell(),p=plan[w%8],id=p.u[0][0],k=woche(m=>m.includes("kraft")),ak=woche(m=>m.length>0);
+const jahr=()=>Math.max(2027,new Date(heute()).getUTCFullYear());
+const start=()=>{const h=heute(),d=new Date(h),w=aktuell(),p=plan[w%8],id=p.u[0][0],k=woche(m=>m.includes("kraft"));
 $("wtag").textContent=dat(h,{weekday:"long"});$("datum").textContent=dat(h,{day:"numeric",month:"long"});
-const monate=[-2,-1,0].map(o=>{const a=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+o,1),e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+o+1,0),v=(new Date(a).getUTCDay()+6)%7;let c="";
-for(let u=a,i=v;u<=e;u+=TAG,i++){const z=Math.min(4,am(u).length);c+=`<circle cx="${6+i%7*14}" cy="${6+Math.floor(i/7)*14}" r="${z?4.4:2.3}" fill="${z?STUFE[z]:u>h?"#3a3a3a":"#747474"}"${u===h?' stroke="#fff" stroke-width="1.200" paint-order="stroke"':""}/>`}
+const J=jahr();let ak=0;const monate=Array.from({length:12},(_,o)=>{const a=Date.UTC(J,o,1),e=Date.UTC(J,o+1,0),v=(new Date(a).getUTCDay()+6)%7;let c="";
+for(let u=a,i=v;u<=e;u+=TAG,i++){const z=Math.min(4,am(u).length);if(z)ak++;c+=`<circle cx="${6+i%7*14}" cy="${6+Math.floor(i/7)*14}" r="${z?5:2.6}" fill="${z?STUFE[z]:u>h?"#4a4a4a":"#7c7c7c"}"${u===h?' stroke="#fff" stroke-width="1.6"':""}/>`}
 return `<div>${dat(a,{month:"short"}).replace(".","")}<svg viewBox="0 0 96 82" aria-hidden="true">${c}</svg></div>`}).join("");
 $("kacheln").innerHTML=`<button type="button" class="kachel quad" data-z="training" aria-label="Training: ${p.h}, ${k} von 5 diese Woche">${ring(k,5)}<span><b>${p.h}</b><small>${h<START?"Ab 4. Januar":`KW${nr(w)}, ${Math.round(mins(p,!p.l&&d.getUTCDay()===3))} Minuten`}</small></span></button>
 <button type="button" class="kachel quad" data-z="gewichte"><span class="gross">${fmt(kg[id])||"–"}<i>kg</i></span><span><b>Gewicht</b><small>${U[id].n}</small></span></button>
-<button type="button" class="kachel breit" data-z="tage"><div class="monate">${monate}</div><div class="rz">${ring(ak,7)}<span><b>${ak===1?"Aktiver Tag":"Aktive Tage"}</b><small>Diese Woche</small></span></div></button>
+<button type="button" class="kachel breit" data-z="tage" aria-label="Aktivität ${J}, ${ak} aktive Tage, öffnen"><div class="rz"><b>${J}</b><small>${ak===1?"1 aktiver Tag":`${ak} aktive Tage`}</small></div><div class="monate">${monate}</div></button>
 <div class="kachel breit schnell" role="group" aria-label="Heute eintragen">${Object.keys(SPORT).map(s=>`<button type="button" data-h="${s}" aria-pressed="${am(h).includes(s)}"><i>${I[s]}</i>${SPORT[s]}</button>`).join("")}</div>${letzter()?`<button type="button" class="kachel breit lauf" data-z="tage">${I.joggen}<span><b>Letzter Lauf</b><small>${tagsatz(letzter())}</small></span><span class="gross">${km(letzter().m)}<i>km</i></span></button>`:""}`};
-const WO=20,Z=16.5,netz=f=>{const h=heute(),a=montag(h)-(WO-1)*7*TAG;let c="",frei=0;
-for(let w=0;w<WO;w++){const mo=a+w*7*TAG,so=new Date(mo+6*TAG),neu=so.getUTCDate()<=7;
-if(neu&&w>=frei&&w<WO-1){c+=`<text x="${w*Z}" y="11">${dat(+so,{month:"short"}).replace(".","")}</text>`;frei=w+3}
-for(let i=0;i<7;i++){const u=mo+i*TAG;if(u>h)break;c+=`<rect x="${w*Z+(u===h?.7:0)}" y="${20+i*Z+(u===h?.7:0)}" width="${u===h?12.1:13.5}" height="${u===h?12.1:13.5}" rx="3.800" fill="${f(am(u))}"${u===h?' stroke="#fff" stroke-width="1.400"':""}/>`}}
-return `<svg viewBox="0 0 ${WO*Z-3} ${20+7*Z-3}" aria-hidden="true">${c}</svg>`};
-const netze=()=>{const ab=montag(heute())-(WO-1)*7*TAG,alle=[];for(let u=ab;u<=heute();u+=TAG)if(am(u).length)alle.push(am(u));
+// zwei Halbjahre untereinander
+const Z=12.2,netz=f=>[0,6].map(q=>{const h=heute(),von=Date.UTC(jahr(),q,1),end=Date.UTC(jahr(),q+6,0),a=montag(von);let c="";
+for(let u=von;u<=end;u+=TAG){const w=Math.floor((u-a)/TAG/7),i=(new Date(u).getUTCDay()+6)%7,o=u===h?.6:0,d=new Date(u);
+if(d.getUTCDate()===1)c+=`<text x="${(i>3&&d.getUTCMonth()!==q?w+1:w)*Z}" y="11">${dat(u,{month:"short"}).replace(".","")}</text>`;
+c+=`<rect x="${w*Z+o}" y="${19+i*Z+o}" width="${10-2*o}" height="${10-2*o}" rx="3" fill="${u>h?"#262626":f(am(u))}"${o?' stroke="#fff" stroke-width="1.2"':""}/>`}
+return `<svg viewBox="0 0 ${27*Z-2.2} ${19+7*Z-2.2}" aria-hidden="true">${c}</svg>`}).join("");
+const netze=()=>{$("jahr").textContent=jahr();const alle=[];for(let u=Date.UTC(jahr(),0,1);u<=heute();u+=TAG)if(am(u).length)alle.push(am(u));
 const mo=iso(montag(heute())),wkm=(laufe?.l||[]).filter(a=>a.t>=mo).reduce((z,a)=>z+a.m,0),l=letzter();
 const fuss=sv?.r?`${l?`<div class="sfuss"><span>${tagsatz(l)}: ${km(l.m)} km<br>${laufsatz(l)}</span><a href="https://www.strava.com/activities/${l.id}" target="_blank" rel="noopener">View on Strava</a></div>`:""}<div class="sfuss"><span>${svm||`${km(wkm)} km diese Woche, Powered by Strava`}</span><button type="button" data-st="${svm?"neu":"weg"}">${svm?"Neu verbinden":"Trennen"}</button></div>`:`<div class="sfuss"><span>Läufe selbst holen</span><button type="button" data-st="neu">Mit Strava verbinden</button></div>`;
-const karte=(k,name,f,w,g)=>`<article class="kachel sk"><header>${k?I[k]:I.tage}<div><b>${name}</b><small>${w} diese Woche, ${g} in ${WO} Wochen</small></div>${k?`<button type="button" class="hak" data-h="${k}" aria-pressed="${am(heute()).includes(k)}" aria-label="${name} heute">${I.hak}</button>`:""}</header><button type="button" class="netz" data-k aria-label="${name}: Kalender öffnen">${netz(f)}</button>${k==="joggen"?fuss:""}</article>`;
+const karte=(k,name,f,w,g)=>`<article class="kachel sk"><header>${k?I[k]:I.tage}<div><b>${name}</b><small>${w} diese Woche, ${g} im Jahr</small></div>${k?`<button type="button" class="hak" data-h="${k}" aria-pressed="${am(heute()).includes(k)}" aria-label="${name} heute">${I.hak}</button>`:""}</header><button type="button" class="netz" data-k aria-label="${name}: Kalender öffnen">${netz(f)}</button>${k==="joggen"?fuss:""}</article>`;
 $("netze").innerHTML=karte("","Alle Tage",m=>STUFE[Math.min(4,m.length)],woche(m=>m.length>0),alle.length)+Object.keys(SPORT).map(k=>karte(k,SPORT[k],m=>m.includes(k)?TON[k]:STUFE[0],woche(m=>m.includes(k)),alle.filter(m=>m.includes(k)).length)).join("")};
-const SEITEN={start:"Start",training:"Training",tage:"Aktivität",gewichte:"Gewichte"};
-const seite=z=>{for(const k in SEITEN)$("s-"+k).hidden=k!==z;$("uhr").hidden=z!=="training";
-$("tabs").innerHTML=Object.keys(SEITEN).map(k=>`<button type="button" data-z="${k}"${k===z?' aria-current="page"':""}>${I[k==="training"?"kraft":k]}${SEITEN[k]}</button>`).join("");scrollTo(0,0)};
+const SEITEN={start:"Start",training:"Training",gewichte:"Gewichte"}; // «tage» öffnet die Jahreskachel
+const seite=z=>{for(const k of["start","training","tage","gewichte"])$("s-"+k).hidden=k!==z;$("uhr").hidden=z!=="training";
+$("tabs").innerHTML=Object.keys(SEITEN).map(k=>`<button type="button" data-z="${k}"${k===(z==="tage"?"start":z)?' aria-current="page"':""}>${I[k==="training"?"kraft":k]}${SEITEN[k]}</button>`).join("");scrollTo(0,0)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-z],[data-h],[data-k]");if(!b)return;const d=b.dataset;
 if(d.z){if(d.z==="training"&&b.classList.contains("kachel")&&n!==aktuell()){n=aktuell();zeige()}seite(d.z);$("tabs").querySelector("[aria-current]").focus({preventScroll:true})}
 else if(d.h){const o=b.closest("section").id;trag(heute(),d.h,b.getAttribute("aria-pressed")!=="true");$(o).querySelector(`[data-h="${d.h}"]`).focus({preventScroll:true})}

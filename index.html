@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="5">
+<meta name="version" content="6">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 html{background:#0a0a0a}
 body{margin:0;color:var(--ink);font:400 16.5px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
-.licht{position:fixed;inset:0;z-index:-1;background:#0a0a0a url(licht.jpg) center/cover}
+.licht{position:fixed;inset:0;z-index:-1;background:linear-gradient(#050505bf,#050505e6),url(licht.jpg) center/cover}
 .oben{position:fixed;z-index:4;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px)*1.15);background:linear-gradient(#0a0a0a 55%,#0a0a0a00);pointer-events:none}
 h1,h2,h3,p,ul{margin:0}button,input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
 button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -21,7 +21,7 @@ button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px
 .haus+.haus{margin-top:26px}
 .feld{position:relative;border-radius:37px;padding:6px 20px;background:linear-gradient(170deg,#ffffff1a,#ffffff08 40%,#ffffff12);box-shadow:inset 0 0 24px #ffffff26}
 .feld::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(155deg,#ffffffd9,#ffffff40 30%,#ffffff26 60%,#ffffff99);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.seite{max-width:600px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(150px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.seite{max-width:600px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(112px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 /* Kalenderwoche */
 .kw{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;align-items:center;padding:8px 8px 0;touch-action:pan-y}
 .kw button{height:62px;border-radius:99px;font-size:20px;font-weight:300;font-variant-numeric:tabular-nums;color:var(--ink2)}
@@ -29,10 +29,31 @@ button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px
 .kw span{text-align:center;font-size:20px;font-weight:300;color:#8d8d8d}.kw span:first-child{font-size:16px}
 .kw .jetzt{font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 .kw .jetzt::after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:#fff;margin:0 auto}
-.heute{display:flex;align-items:center;gap:9px;margin:14px auto 0;min-height:44px;padding:0 18px;border-radius:99px;background:#ffffff2e;font-size:16px}
-.heute svg{width:15px;height:15px;fill:#fff}
+/* Startseite */
+[hidden]{display:none!important}#s-training{padding-bottom:140px}
+.titel{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 8px 20px}.titel h1{margin:0;font-weight:400}.titel p{color:var(--ink2);white-space:nowrap}
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kachel{position:relative;border-radius:32px;background:linear-gradient(170deg,#2a2a2a,#191919 45%,#1c1c1c);text-align:left;display:block;width:100%;padding:18px}
+.kachel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(165deg,#ffffff8c,#ffffff24 35%,#ffffff14 65%,#ffffff40);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.breit{grid-column:1/-1}.quad{min-height:172px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.kachel b{display:block;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-.01em}.kachel small{display:block;font-size:14.5px;color:#b4b4b4;margin-top:3px}
+.ring{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.gross{font-size:40px;line-height:58px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.gross i{font:400 17px/1 inherit;font-style:normal;font-size:17px;font-weight:400;letter-spacing:0;color:#b4b4b4;margin-left:5px}
+.monate{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center;font-size:15px}.monate svg{display:block;width:100%;margin-top:8px;overflow:visible}
+.rz{display:flex;align-items:center;gap:14px;margin-top:16px}
+.schnell{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 8px 12px}.schnell button{display:grid;justify-items:center;gap:7px;font-size:14px}
+.schnell i,.hak{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#343434}.schnell svg,.sk header>svg{flex:none;width:26px;height:26px}
+.schnell [aria-pressed=true] i,.hak[aria-pressed=true]{background:#fff;color:#111}
+svg.l{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Aktivität: Spalte = Woche, Zeile = Wochentag */
+.sk{margin-bottom:12px;padding:16px 18px 18px}.sk header{display:flex;align-items:center;gap:13px}.sk header>div{flex:1}
+.hak{width:46px;height:46px;flex:none}.hak svg{width:22px;height:22px}
+.netz{display:block;width:100%;margin-top:12px;border-radius:8px}.netz svg{display:block;width:100%}.netz text{fill:#b4b4b4;font-size:13px}
+/* Leiste unten */
+.tabs{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));height:70px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:99px;background:#171717e0;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px #ffffff2b,inset 0 1px 0 #ffffff40,0 16px 44px #000000b3}
+.tabs button{display:grid;place-content:center;justify-items:center;gap:3px;border-radius:99px;font-size:12px;color:#a8a8a8}.tabs svg{width:24px;height:24px}.tabs [aria-current]{color:#fff;background:#ffffff1f}
 /* Aktive Tage: je heller, desto mehr Einheiten */
-dialog{border:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:#0a0a0a url(licht.jpg) center/cover;padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+dialog{border:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:linear-gradient(#050505bf,#050505e6),#0a0a0a url(licht.jpg) center/cover;padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
 #monat:focus{outline:none}dialog>*{max-width:576px;margin:0 auto}dialog>.los{display:block;width:100%;height:58px;font-size:18px;margin-top:20px}
 html:has(dialog[open]){overflow:hidden}
 .mkopf{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:10px 6px 6px;text-align:center}.mkopf h2{font-size:26px;font-weight:300;letter-spacing:-.02em}
@@ -68,7 +89,7 @@ details[open] summary::after{transform:translateY(2px) rotate(225deg)}
 summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:300}summary::-webkit-details-marker{display:none}
 .text{padding-bottom:20px;display:grid;gap:12px}.text h3{font-size:17px;font-weight:500}.text ul{padding-left:20px;display:grid;gap:8px}a{color:#fff}
 /* Runden und Pause */
-.uhr{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));transform:translateX(-50%);border-radius:38px;padding:10px 12px 12px 20px;background:#101010c7;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 26px #ffffff4d,inset 0 0 4px #ffffff66,0 16px 44px #000000b3}
+.uhr{position:fixed;z-index:5;left:50%;bottom:calc(82px + max(12px,env(safe-area-inset-bottom,0px)));width:min(576px,calc(100% - 24px));transform:translateX(-50%);border-radius:38px;padding:10px 12px 12px 20px;background:#101010c7;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 26px #ffffff4d,inset 0 0 4px #ffffff66,0 16px 44px #000000b3}
 .punkte{display:flex;margin-left:-9px}.punkte button{flex:0 1 40px;height:40px;display:grid;place-items:center;border-radius:99px}
 .punkte button::before{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid #ffffffb3}.punkte button[aria-pressed=true]::before{background:#fff;border-color:#fff}
 .zeile{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -83,13 +104,12 @@ summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:
 </style></head><body>
 <div class="licht" aria-hidden="true"></div><div class="oben" aria-hidden="true"></div>
 <main class="seite">
-<div class="haus">
+<section id="s-start"><div class="titel"><h1 id="wtag"></h1><p id="datum"></p></div><div class="kacheln" id="kacheln"></div></section>
+<section id="s-training" hidden><div class="haus">
 <nav class="kw" id="kw" aria-label="Kalenderwoche wählen"></nav>
-<button type="button" class="heute" id="heute" aria-haspopup="dialog"></button>
 <header class="kopf" id="kopf"></header>
 <div class="feld" id="liste"></div></div>
 <div class="haus"><div class="feld">
-<details><summary>Meine Gewichte</summary><div class="alle" id="alle"></div><p class="neben" id="status" role="status">Bleiben auf diesem Gerät gespeichert.</p></details>
 <details><summary>So trainierst du</summary><div class="text">
 <div><h3>Diese Woche</h3><p id="woche"></p></div>
 <div><h3>Aufbau</h3><p>Alle vier Übungen direkt hintereinander, dann 2 Minuten Pause. Das ist eine Runde. Montag bis Freitag gleich, am Mittwoch zwei Runden weniger, damit du am Freitag noch stark bist. Stell vor dem Start alle Geräte bereit.</p></div>
@@ -108,13 +128,16 @@ summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:
 <li><b>Abwechseln spart Zeit.</b> Eine Metaanalyse fand keinen Kraftnachteil, eine Studie etwas weniger Zuwachs beim Latziehen. Vier Übungen am Stück sind strenger als zwei, darum die 2 Minuten Pause. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12011898/">Metaanalyse 2025</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39072654/">Iversen 2024</a></li>
 <li><b>Nackentraining</b> macht den Nacken stärker. Dass es Verletzungen verhindert, ist nicht bewiesen. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7838928/">Übersicht 2021</a></li></ul>
 <p>Übungswahl, Rundenzahl, Pausenlänge, Reserve und leichte Woche sind bewährte Trainingspraxis, kein direktes Studienergebnis. Üben ohne Partner ersetzt kein Mattentraining: Reaktion, Timing und Gegendruck lernst du nur mit einem Gegner.</p></div></details>
-</div></div></main>
+</div></div></section>
+<section id="s-tage" hidden><div class="titel"><h1>Aktivität</h1></div><div id="netze"></div></section>
+<section id="s-gewichte" hidden><div class="titel"><h1>Gewichte</h1></div><div class="kachel"><div class="alle" id="alle"></div><p class="neben" id="status" role="status">Bleiben auf diesem Gerät gespeichert.</p></div></section></main>
 <dialog id="tage" aria-labelledby="monat"><div class="haus">
 <div class="mkopf"><button type="button" data-m="-1" aria-label="Vorheriger Monat"><i></i></button><h2 id="monat" tabindex="-1" aria-live="polite"></h2><button type="button" data-m="1" aria-label="Nächster Monat"><i></i></button></div>
 <div class="gitter" id="gitter"></div>
 <div class="feld"><h3 id="tagname"></h3><div id="sport"></div></div>
 </div><button type="button" class="los" id="zu">Schliessen</button></dialog>
-<div class="uhr" id="uhr"></div>
+<div class="uhr" id="uhr" hidden></div>
+<nav class="tabs" id="tabs" aria-label="Seiten"></nav>
 <script>
 {
 /*DATA*/
@@ -172,7 +195,7 @@ const fmt=v=>v==null?"":String(v).replace(".",",");
 const st=(id,wo)=>`<label class="st"><input id="${wo}-${id}" data-id="${id}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" aria-label="${U[id].n}: Gewicht in kg" value="${fmt(kg[id])}">kg</label>`;
 const sag=t=>$("status").textContent=t;
 const zeigeKg=id=>document.querySelectorAll(`input[data-id="${id}"]`).forEach(i=>{if(i!==document.activeElement)i.value=fmt(kg[id])});
-const setz=(id,v)=>{v=!v||v<0?null:Math.min(500,Math.max(0,Math.round(v*100)/100));if((kg[id]??null)===v){zeigeKg(id);return}kg[id]=v;zeigeKg(id);sag(merke("gewichte",kg)?"Gespeichert auf diesem Gerät.":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.()};
+const setz=(id,v)=>{v=!v||v<0?null:Math.min(500,Math.max(0,Math.round(v*100)/100));if((kg[id]??null)===v){zeigeKg(id);return}kg[id]=v;zeigeKg(id);start();sag(merke("gewichte",kg)?"Gespeichert auf diesem Gerät.":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.()};
 document.addEventListener("change",e=>{const i=e.target.closest("input[data-id]");if(!i)return;const t=i.value.trim().replace(",",".");if(t!==""&&isNaN(+t)){i.value=fmt(kg[i.dataset.id]);return}setz(i.dataset.id,t===""?null:+t);i.value=fmt(kg[i.dataset.id])});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches?.("input[data-id]"))e.target.blur()});
 $("alle").innerHTML=Object.keys(U).sort((a,b)=>!U[a].g-!U[b].g).map(id=>`<div class="kg"><span><b>${U[id].n}</b>${U[id].g||""}</span>${U[id].g?st(id,"l"):`<div class="ohne">Körpergewicht</div>`}</div>`).join("");
@@ -195,22 +218,57 @@ let wx=null;$("kw").addEventListener("pointerdown",e=>wx=e.clientX);addEventList
 const SPORT={kraft:"Kraft",bjj:"BJJ",wrestling:"Wrestling",joggen:"Joggen"},tage=lies("tage",{});
 const iso=u=>new Date(u).toISOString().slice(0,10);
 let mon=0,tagw=heute();
-$("heute").innerHTML='<svg viewBox="0 0 15 15" aria-hidden="true"><rect width="6.5" height="6.5" rx="2"/><rect x="8.5" width="6.5" height="6.5" rx="2" opacity=".35"/><rect y="8.5" width="6.5" height="6.5" rx="2" opacity=".6"/><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="2"/></svg>'+dat(heute(),{weekday:"long",day:"numeric",month:"long"});
-$("heute").setAttribute("aria-label",$("heute").textContent+", aktive Tage öffnen");
-const trag=(u,k,an)=>{const m=new Set(tage[iso(u)]||[]);an?m.add(k):m.delete(k);if(m.size)tage[iso(u)]=[...m];else delete tage[iso(u)];merke("tage",tage);navigator.storage?.persist?.()};
+const trag=(u,k,an)=>{const m=new Set(tage[iso(u)]||[]);an?m.add(k):m.delete(k);if(m.size)tage[iso(u)]=[...m];else delete tage[iso(u)];merke("tage",tage);start();netze();navigator.storage?.persist?.()};
 const kalender=()=>{const h=new Date(heute()),a=Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon,1),e=Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon+1,0),name=dat(a,{month:"long"});
 $("monat").textContent=dat(a,{month:"long",year:"numeric"});document.querySelector('[data-m="1"]').disabled=mon>=0;
 let g=["Mo","Di","Mi","Do","Fr","Sa","So"].map(d=>`<span>${d}</span>`).join("")+"<b></b>".repeat((new Date(a).getUTCDay()+6)%7);
 for(let u=a;u<=e;u+=TAG){const m=tage[iso(u)]||[];g+=`<button type="button" data-u="${u}" class="s${Math.min(4,m.length)}" aria-pressed="${u===tagw}"${u===heute()?' aria-current="date"':""}${u>heute()?" disabled":""} aria-label="${dat(u,{weekday:"long",day:"numeric",month:"long"})}: ${m.map(k=>SPORT[k]).join(", ")||"nichts eingetragen"}">${new Date(u).getUTCDate()}</button>`}
 $("gitter").innerHTML=g;$("tagname").textContent=dat(tagw,{weekday:"long",day:"numeric",month:"long"});
 $("sport").innerHTML=Object.keys(SPORT).map(k=>{let z=0;for(let u=a;u<=e;u+=TAG)z+=(tage[iso(u)]||[]).includes(k);return `<button type="button" data-s="${k}" aria-pressed="${(tage[iso(tagw)]||[]).includes(k)}"><span>${SPORT[k]}<small>${z} Mal im ${name}</small></span><i></i></button>`}).join("")};
-$("heute").addEventListener("click",()=>{mon=0;tagw=heute();kalender();$("tage").showModal();$("monat").focus();$("tage").scrollTop=0});
+const auf=()=>{mon=0;tagw=heute();kalender();$("tage").showModal();$("monat").focus();$("tage").scrollTop=0};
 $("zu").addEventListener("click",()=>$("tage").close());
 $("tage").addEventListener("click",e=>{const b=e.target.closest("[data-m],[data-u],[data-s]");if(!b||b.disabled)return;const d=b.dataset;let ziel;
 if(d.m){mon+=+d.m;const h=new Date(heute());tagw=Math.min(heute(),Date.UTC(h.getUTCFullYear(),h.getUTCMonth()+mon+1,0))}
 else if(d.u){tagw=+d.u;ziel=`[data-u="${d.u}"]`}
 else{trag(tagw,d.s,b.getAttribute("aria-pressed")!=="true");ziel=`[data-s="${d.s}"]`}
 kalender();if(ziel)$("tage").querySelector(ziel).focus({preventScroll:true})});
+// Symbole, Startseite, Aktivität
+const L=p=>`<svg class="l" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I={start:L('<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>'),
+kraft:L('<path d="M9 12h6M7.5 6.5v11M16.5 6.5v11M4.5 9v6M19.5 9v6M2.5 12h2M19.5 12h2"/>'),
+bjj:L('<path d="M2.5 8.5h7v4h-7zM14.5 8.5h7v4h-7z"/><rect x="9.5" y="7.5" width="5" height="6" rx="1.4"/><path d="M10 13.5l-3 6.5 3 .8 2.2-7.3M14 13.5l3 6.5-3 .8-2.2-7.3"/>'),
+wrestling:L('<path d="M8 3v4.5c0 2-1.5 2.500-1.500 4.500V16L5.500 21h5L12 17l1.500 4h5l-1-5v-4c0-2-1.500-2.500-1.500-4.500V3M8 3c0 4 1.500 6 4 6s4-2 4-6"/>'),
+joggen:L('<circle cx="15" cy="4.500" r="1.900"/><path d="M6.500 10.500L10 7.500l4 1.500-2.500 5 3.500 2.500-1 5M11 15.500L9 18.500H4.500M14 9l2 3h3.500"/>'),
+tage:L('<rect x="3.500" y="5" width="17" height="15.500" rx="4"/><path d="M8 3v4M16 3v4M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01"/>'),
+gewichte:L('<path d="M7 9.500h10l2.500 10.500h-15z"/><circle cx="12" cy="6.500" r="3"/>'),hak:L('<path d="M5 12.500l4.500 4.500L19 7.500"/>')};
+const TON={kraft:"#fff",bjj:"#c6c6c6",wrestling:"#979797",joggen:"#6c6c6c"},STUFE=["#2f2f2f","#6c6c6c","#979797","#c6c6c6","#fff"];
+const am=u=>tage[iso(u)]||[],montag=u=>u-(new Date(u).getUTCDay()+6)%7*TAG;
+const woche=f=>{let z=0;for(let u=montag(heute());u<=heute();u+=TAG)z+=f(am(u));return z};
+const ring=(z,m)=>`<span class="ring"><svg viewBox="0 0 58 58" fill="none" stroke-width="4" aria-hidden="true"><circle cx="29" cy="29" r="26" stroke="#4a4a4a"/>${z?`<circle cx="29" cy="29" r="26" stroke="#fff" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(1,z/m)*100} 200"/>`:""}</svg>${z}</span>`;
+const start=()=>{const h=heute(),d=new Date(h),w=aktuell(),p=plan[w%8],id=p.u[0][0],k=woche(m=>m.includes("kraft")),ak=woche(m=>m.length>0);
+$("wtag").textContent=dat(h,{weekday:"long"});$("datum").textContent=dat(h,{day:"numeric",month:"long"});
+const monate=[-2,-1,0].map(o=>{const a=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+o,1),e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+o+1,0),v=(new Date(a).getUTCDay()+6)%7;let c="";
+for(let u=a,i=v;u<=e;u+=TAG,i++){const z=Math.min(4,am(u).length);c+=`<circle cx="${6+i%7*14}" cy="${6+Math.floor(i/7)*14}" r="${z?4.4:2.3}" fill="${z?STUFE[z]:u>h?"#3a3a3a":"#747474"}"${u===h?' stroke="#fff" stroke-width="1.200" paint-order="stroke"':""}/>`}
+return `<div>${dat(a,{month:"short"}).replace(".","")}<svg viewBox="0 0 96 82" aria-hidden="true">${c}</svg></div>`}).join("");
+$("kacheln").innerHTML=`<button type="button" class="kachel quad" data-z="training" aria-label="Training: ${p.h}, ${k} von 5 diese Woche">${ring(k,5)}<span><b>${p.h}</b><small>${h<START?"Ab 4. Januar":`KW${nr(w)}, ${Math.round(mins(p,!p.l&&d.getUTCDay()===3))} Minuten`}</small></span></button>
+<button type="button" class="kachel quad" data-z="gewichte"><span class="gross">${fmt(kg[id])||"–"}<i>kg</i></span><span><b>Gewicht</b><small>${U[id].n}</small></span></button>
+<button type="button" class="kachel breit" data-z="tage"><div class="monate">${monate}</div><div class="rz">${ring(ak,7)}<span><b>${ak===1?"Aktiver Tag":"Aktive Tage"}</b><small>Diese Woche</small></span></div></button>
+<div class="kachel breit schnell" role="group" aria-label="Heute eintragen">${Object.keys(SPORT).map(s=>`<button type="button" data-h="${s}" aria-pressed="${am(h).includes(s)}"><i>${I[s]}</i>${SPORT[s]}</button>`).join("")}</div>`};
+const WO=20,Z=16.5,netz=f=>{const h=heute(),a=montag(h)-(WO-1)*7*TAG;let c="",frei=0;
+for(let w=0;w<WO;w++){const mo=a+w*7*TAG,so=new Date(mo+6*TAG),neu=so.getUTCDate()<=7;
+if(neu&&w>=frei&&w<WO-1){c+=`<text x="${w*Z}" y="11">${dat(+so,{month:"short"}).replace(".","")}</text>`;frei=w+3}
+for(let i=0;i<7;i++){const u=mo+i*TAG;if(u>h)break;c+=`<rect x="${w*Z+(u===h?.7:0)}" y="${20+i*Z+(u===h?.7:0)}" width="${u===h?12.1:13.5}" height="${u===h?12.1:13.5}" rx="3.800" fill="${f(am(u))}"${u===h?' stroke="#fff" stroke-width="1.400"':""}/>`}}
+return `<svg viewBox="0 0 ${WO*Z-3} ${20+7*Z-3}" aria-hidden="true">${c}</svg>`};
+const netze=()=>{const alle=Object.values(tage);
+const karte=(k,name,f,w,g)=>`<article class="kachel sk"><header>${k?I[k]:I.tage}<div><b>${name}</b><small>${w} diese Woche, ${g} insgesamt</small></div>${k?`<button type="button" class="hak" data-h="${k}" aria-pressed="${am(heute()).includes(k)}" aria-label="${name} heute">${I.hak}</button>`:""}</header><button type="button" class="netz" data-k aria-label="${name}: Kalender öffnen">${netz(f)}</button></article>`;
+$("netze").innerHTML=karte("","Alle Tage",m=>STUFE[Math.min(4,m.length)],woche(m=>m.length>0),alle.length)+Object.keys(SPORT).map(k=>karte(k,SPORT[k],m=>m.includes(k)?TON[k]:STUFE[0],woche(m=>m.includes(k)),alle.filter(m=>m.includes(k)).length)).join("")};
+const SEITEN={start:"Start",training:"Training",tage:"Aktivität",gewichte:"Gewichte"};
+const seite=z=>{for(const k in SEITEN)$("s-"+k).hidden=k!==z;$("uhr").hidden=z!=="training";
+$("tabs").innerHTML=Object.keys(SEITEN).map(k=>`<button type="button" data-z="${k}"${k===z?' aria-current="page"':""}>${I[k==="training"?"kraft":k]}${SEITEN[k]}</button>`).join("");scrollTo(0,0)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-z],[data-h],[data-k]");if(!b)return;const d=b.dataset;
+if(d.z){if(d.z==="training"&&b.classList.contains("kachel")&&n!==aktuell()){n=aktuell();zeige()}seite(d.z);$("tabs").querySelector("[aria-current]").focus({preventScroll:true})}
+else if(d.h){const o=b.closest("section").id;trag(heute(),d.h,b.getAttribute("aria-pressed")!=="true");$(o).querySelector(`[data-h="${d.h}"]`).focus({preventScroll:true})}
+else auf()});
 // Runden und Pausenuhr; hält auch, wenn die Seite neu lädt
 let t=lies("training",null);if(!t||t.tag!==heute())t=null;
 let ton=null,sperre=null;
@@ -232,7 +290,7 @@ if(!t)t={tag:heute(),an:Date.now(),r:runden(x(),mittwoch()),f:0,bis:0};
 if(p){const i=+p.dataset.p;stelle(t.f===i?i-1:i)}else if(c==="fertig")stelle(t.f+1);else if(c==="weiter")t.bis=0;
 sichern();$("uhr").querySelector(p?`[data-p="${p.dataset.p}"]`:".los")?.focus({preventScroll:true})});
 setInterval(()=>{if(!t?.bis)return;const r=Math.ceil((t.bis-Date.now())/1000);if(r<=0){t.bis=0;if(r>-5)piep();sichern()}else{const s=document.querySelector(".pause strong");if(s)s.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`}},250);
-zeige();
+zeige();start();netze();seite(t&&t.f<t.r?"training":"start");
 // Offline und Aktualisierung: beim Öffnen und bei jeder Rückkehr nach neuer Fassung schauen
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const VERSION=document.querySelector("meta[name=version]").content;let tag=heute();

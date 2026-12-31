@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="2">
+<meta name="version" content="3">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -43,9 +43,9 @@ h1{font-size:clamp(34px,9.4vw,46px);line-height:1.08;font-weight:300;letter-spac
 summary::after{border-color:#fff;margin-right:6px}
 [aria-expanded=true] .pf::after,details[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .neben{font-size:15px;color:var(--ink2);margin-top:4px}
-.foto{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 12px}.foto[hidden]{display:none}
+.foto{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 12px}
 .foto img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;background:#0003;filter:grayscale(1) contrast(1.06)}.foto svg{width:100%;grid-column:1/-1;height:170px;border-radius:16px;background:var(--mulde)}.foto p{grid-column:1/-1;font-size:14px;color:var(--ink2)}
-.kg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.kg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.info:not([hidden])+.kg{margin-top:16px}
 .kg>span{font-size:15px;color:var(--ink2);line-height:1.3}
 .st{display:grid;grid-template-columns:46px auto 46px;align-items:center;border-radius:99px;background:var(--mulde);flex:none}
 .st button{height:46px;font-size:24px;font-weight:300;line-height:1;border-radius:99px}
@@ -131,7 +131,7 @@ const plan=[
 {h:"Rumänisches Kreuzheben",a:"Langhantel, Kurzhanteln, Rucksack, Boxsack",u:[["rumaenisch","5",W],["untergriff","4",W],["bodendruecken","6",W],["boxsack","20 s",M]]},
 {h:"Split Squat",a:"Kurzhanteln, Bank, zwei Handtücher",u:[["split","5",J],["handtuch","5",W],["schulter","5",W],["koffer","30 s",J]]},
 {h:"Kreuzheben schwer",a:"Langhantel, Kurzhanteln, Bank, Rucksack, Boxsack",u:[["kreuzheben","2",W,"Mehr Gewicht als in der ersten Woche, gleich sauber."],["klimmzug_gewicht","3",W],["bankdruecken","4",W],["boxsack","20 s",M]]},
-{h:"Leicht und Test",l:1,a:"Kurzhantel, Rückenstrecker-Bank",u:leicht("Am Freitag in der ersten Runde so viele wie möglich. Zahl aufschreiben.","Am Freitag in der ersten Runde so viele wie möglich. Zahl aufschreiben.")}];
+{h:"Leicht und Test",l:1,t:"Am Freitag in der ersten Runde: Klimmzüge und Liegestütze so viele wie möglich.",a:"Kurzhantel, Rückenstrecker-Bank",u:leicht("Am Freitag in der ersten Runde so viele wie möglich. Zahl aufschreiben.","Am Freitag in der ersten Runde so viele wie möglich. Zahl aufschreiben.")}];
 const PAUSE=120,AUFW=8,WECHSEL=20;
 const dauer=x=>x.u.reduce((a,u)=>a+U[u[0]].s,0)+3*WECHSEL+PAUSE;
 const runden=(x,mi)=>x.l?5:Math.floor((32*60+PAUSE)/dauer(x)+.3)-(mi?2:0);
@@ -165,8 +165,8 @@ const bild=f=>`<img loading="lazy" alt="" src="bilder/${f}.jpg">`;
 const zeige=()=>{
 $("kw").innerHTML=[-2,-1,0,1,2].map(d=>{const m=n+d;return m<0||m>LETZTE?`<span aria-hidden="true">${nr(m)}</span>`:`<button type="button" data-n="${m}" aria-label="Kalenderwoche ${nr(m)}"${d?"":' class="jetzt" aria-current="true"'}>${d?"":"KW"}${nr(m)}</button>`}).join("");
 const mo=START+n*7*TAG,r=runden(x()),wo=heute()<START&&!n?"Startet am Montag, 4. Januar":(n===aktuell()?"Diese Woche, ":"")+dat(mo,{day:"numeric",month:"long"})+" bis "+dat(mo+4*TAG,{day:"numeric",month:"long"});
-$("kopf").innerHTML=`<p class="pille">${wo}</p><h1>${x().h}</h1><p>${r} Runden, etwa ${Math.round(mins(x()))} Minuten mit Aufwärmen.${x().l?"":` Am Mittwoch ${runden(x(),1)} Runden.`} Alle vier Übungen am Stück, dann 2 Minuten Pause.</p><p>Bereitstellen: ${x().a}.</p>`;
-$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span class="wdh">${w}<small>${ein}</small></span><i class="pf"></i></button><div class="foto" id="f-${id}" hidden>${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p><p class="neben">Ersatz: ${u.e}.</p>${u.g?`<div class="kg"><span>Gewicht<br>${u.g}</span>${st(id,"k")}</div>`:""}</article>`}).join("");
+$("kopf").innerHTML=`<p class="pille">${wo}</p><h1>${x().h}</h1><p>${r} Runden, etwa ${Math.round(mins(x()))} Minuten mit Aufwärmen.${x().l?"":` Am Mittwoch ${runden(x(),1)} Runden.`} Alle vier Übungen am Stück, dann 2 Minuten Pause.</p>${x().t?`<p>${x().t}</p>`:""}<p>Bereitstellen: ${x().a}.</p>`;
+$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span class="wdh">${w}<small>${ein}</small></span><i class="pf"></i></button><div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p><p class="neben">Ersatz: ${u.e}.</p></div>${u.g?`<div class="kg"><span>Gewicht<br>${u.g}</span>${st(id,"k")}</div>`:""}</article>`}).join("");
 uhr()};
 $("liste").addEventListener("click",e=>{const k=e.target.closest(".auf");if(!k)return;const a=k.getAttribute("aria-expanded")!=="true";k.setAttribute("aria-expanded",a);$(k.getAttribute("aria-controls")).hidden=!a});
 const geh=m=>{if(m<0||m>LETZTE||m===n)return;n=m;zeige();$("kw").querySelector(".jetzt").focus({preventScroll:true})};

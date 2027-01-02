@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="17">
+<meta name="version" content="18">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Kraftplan">
+<meta name="theme-color" content="#eef2f5">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
-:root{color-scheme:dark;--ink:#fff;--ink2:#dedede;--rauch:#0b0b0bb0;--voll:#242424;--mulde:#00000070;--hair:#ffffff26}
+:root{color-scheme:light;--ink:#14171c;--ink2:#4b525d;--glas:#ffffff61;--voll:#f3f5f7;--mulde:#ffffff8c;--hair:#14171c1f;--aktiv:#e8502a}
 *{box-sizing:border-box;min-width:0}
-html{background:#0a0a0a}
+html{background:#e6ebef}
 body{margin:0;color:var(--ink);font:400 16.5px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
-.licht{position:fixed;inset:0;z-index:-1;background:linear-gradient(#050505bf,#050505e6),url(licht.jpg) center/cover}
-.oben{position:fixed;z-index:4;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px)*1.15);background:linear-gradient(#0a0a0a 55%,#0a0a0a00);pointer-events:none}
+.licht{position:fixed;inset:0;z-index:-1;background:url(hell.jpg) center/cover}
+.oben{position:fixed;z-index:4;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px)*1.15);background:linear-gradient(#5b6672 55%,#5b667200);pointer-events:none}
 h1,h2,h3,p,ul{margin:0}button,input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
-button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* Rauchglas: dunkel in der Mitte, Licht sammelt sich am Rand */
-.haus{border-radius:46px;padding:10px;background:var(--rauch);box-shadow:inset 0 0 30px #ffffff4d,inset 0 0 5px #ffffff59,0 24px 60px #000000a6}
-.feld{position:relative;border-radius:37px;padding:6px 20px;background:linear-gradient(170deg,#ffffff1a,#ffffff08 40%,#ffffff12);box-shadow:inset 0 0 24px #ffffff26}
-.feld::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(155deg,#ffffffd9,#ffffff40 30%,#ffffff26 60%,#ffffff99);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+button:active{scale:.96}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Helles Glas: durchscheinend, Licht sammelt sich am Rand */
+.haus{border-radius:46px;padding:10px;background:var(--glas);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 26px #ffffff99,inset 0 0 0 1px #ffffff8c,0 24px 60px #3a4a5c33}
+.feld{position:relative;border-radius:37px;padding:6px 20px;background:linear-gradient(170deg,#ffffff9e,#ffffff66 45%,#ffffff85);box-shadow:0 8px 26px #3a4a5c1a}
+.feld::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(155deg,#fff,#ffffff80 35%,#ffffff40 60%,#ffffffe6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .seite{max-width:600px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(150px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 /* Bereich */
 .wahl{display:flex;justify-content:center;gap:4px;padding:2px 0 4px}.wahl a{min-width:76px;padding:11px 16px;text-align:center;font-size:16px;color:var(--ink2);text-decoration:none;border-radius:99px;-webkit-tap-highlight-color:transparent}
@@ -28,10 +28,9 @@ button:active{scale:.96}:focus-visible{outline:2px solid #fff;outline-offset:3px
 .kw{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;align-items:center;padding:8px 8px 0;touch-action:pan-y}
 .kw button{height:62px;border-radius:99px;font-size:20px;font-weight:300;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .kw button:first-child,.kw button:last-child{font-size:16px}
-.kw span{text-align:center;font-size:20px;font-weight:300;color:#8d8d8d}.kw span:first-child{font-size:16px}
+.kw span{text-align:center;font-size:20px;font-weight:300;color:#6d7480}.kw span:first-child{font-size:16px}
 .kw .jetzt{font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
-.kw .jetzt::after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:#fff;margin:0 auto}
-.wtag{text-align:center;padding-top:14px;color:var(--ink2)}
+.kw .jetzt::after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:var(--ink);margin:0 auto}
 .kopf{padding:12px 16px 30px;text-align:center}
 h1{font-size:clamp(34px,9.4vw,46px);line-height:1.08;font-weight:300;letter-spacing:-.025em;text-wrap:balance;margin:0 0 6px}
 .kopf p+p{margin-top:8px}.kopf p{color:var(--ink2);text-wrap:pretty}
@@ -42,38 +41,60 @@ h1{font-size:clamp(34px,9.4vw,46px);line-height:1.08;font-weight:300;letter-spac
 .info{padding:4px 0 14px}
 .neben{font-size:15px;color:var(--ink2);margin-top:4px}
 .foto{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 12px}
-.foto img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;background:#0003;filter:grayscale(1) contrast(1.06)}.foto svg{width:100%;grid-column:1/-1;height:170px;border-radius:16px;background:var(--mulde)}.foto p{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.foto img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;background:#0001}.foto svg{width:100%;color:var(--ink);grid-column:1/-1;height:170px;border-radius:16px;background:var(--mulde)}.foto p{grid-column:1/-1;font-size:14px;color:var(--ink2)}
 .kg{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .kg>span{font-size:15px;color:var(--ink2);line-height:1.3}
 .st{display:flex;align-items:center;border-radius:99px;background:var(--mulde);flex:none}.st button{width:40px;height:48px;font-size:24px;font-weight:300;line-height:1;border-radius:99px}
 .st label{display:flex;align-items:baseline;gap:3px;color:var(--ink2);font-size:14px}.st input{width:54px;height:48px;padding:0;text-align:right;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:8px}.st input::placeholder{color:var(--ink2);opacity:1;font-weight:300}
 /* Geschaffte Wiederholungen: ein Feld je Runde, das nächste erscheint von selbst */
-.wdh{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}.wdh input{width:48px;height:44px;border-radius:99px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums;background:#ffffff24}
-.wdh input:placeholder-shown{background:var(--mulde)}.wdh input::placeholder{color:#a8a8a8;opacity:1;font-weight:300}
+.wdh{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}.wdh input{width:48px;height:44px;border-radius:99px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums;background:var(--ink);color:#fff}
+.wdh input:placeholder-shown{background:var(--mulde);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink)}.wdh input::placeholder{color:#616873;opacity:1;font-weight:300}
 #status{text-align:center;padding:10px 16px}#status:empty{display:none}
 /* Runden und Pause */
-.uhr{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));transform:translateX(-50%);border-radius:38px;padding:10px 12px 12px 20px;background:#101010c7;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 26px #ffffff4d,inset 0 0 4px #ffffff66,0 16px 44px #000000b3}
+.uhr{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(576px,calc(100% - 24px));transform:translateX(-50%);border-radius:38px;padding:10px 12px 12px 20px;background:#ffffffb8;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 0 0 1px #fff,0 16px 44px #3a4a5c59}
 .punkte{display:flex;flex-wrap:wrap;margin-left:-9px}.punkte button{flex:0 1 40px;height:40px;display:grid;place-items:center;border-radius:99px}
-.punkte button::before{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid #ffffffb3}.punkte button[aria-pressed=true]::before{background:#fff;border-color:#fff}
+.punkte button::before{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid #14171c99}.punkte button[aria-pressed=true]::before{background:var(--ink);border-color:var(--ink)}
 .zeile{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .zeile strong{font-size:22px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.uhr.bereit{padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.bereit .los{width:100%;height:58px;font-size:18px;box-shadow:0 12px 34px #000000a6}
+.uhr.bereit{padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.bereit .los{width:100%;height:58px;font-size:18px;box-shadow:0 12px 34px #3a4a5c66}
 .taten{display:flex;align-items:center;gap:4px;flex:none}.ende{height:52px;padding:0 12px;border-radius:99px;color:var(--ink2)}
 .pause strong{font-size:38px;font-weight:300;line-height:1.1}
-.los{height:52px;padding:0 24px;border-radius:99px;background:#fff;color:#111;font-weight:500;white-space:nowrap;flex:none}
+.los{height:52px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;white-space:nowrap;flex:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.uhr{background:var(--voll)}}
 @media(prefers-reduced-transparency:reduce){.haus,.uhr{background:var(--voll);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Wochentage */
+.tage{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:14px 4px 0}
+.tage button{height:62px;border-radius:20px;font-size:13px;color:var(--ink2);line-height:1.25}.tage b{display:block;font-size:18px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.tage button::after{content:"";display:block;width:6px;height:6px;border-radius:50%;margin:3px auto 0}.tage .ja::after{background:var(--aktiv)}
+.tage [aria-pressed=true]{background:var(--ink);color:#fff}.tage [aria-pressed=true] b{color:#fff}.tage button:disabled{opacity:.55;cursor:default}
+.tage .heute:not([aria-pressed=true]){box-shadow:inset 0 0 0 1.5px #14171c59}
+/* Aktivität */
+.neben-karte{padding:20px;margin-top:10px}.kzeile{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.karte-t{font-size:20px;font-weight:400;letter-spacing:-.012em}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0 16px}.zahlen b{display:block;font-size:34px;line-height:1.1;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.zahlen span{font-size:14px;color:var(--ink2)}
+.netz{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.netz button,.netz i{aspect-ratio:1;border-radius:28%;background:#14171c17;display:block;width:100%}.netz i{background:#14171c0a}.netz .ja{background:var(--aktiv)}.netz .hier{box-shadow:0 0 0 2px var(--ink)}
+.netz-m{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);padding-top:8px}
+.markier{min-height:44px;padding:0 16px;border-radius:99px;background:var(--mulde);box-shadow:inset 0 0 0 1px var(--hair);font-size:15px}.markier[aria-pressed=true]{background:var(--aktiv);color:#14171c;font-weight:500;box-shadow:none}
+.best{list-style:none;padding:0;font-size:16px}.best li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--hair)}.best span{color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}details summary::-webkit-details-marker{display:none}details summary::after{content:"+";font-size:24px;font-weight:300}details[open] summary::after{content:"−"}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
+/* Monitor: Training links, Aktivität rechts */
+@media(min-width:960px){.licht{background-image:url(hell-breit.jpg)}.seite.zwei{max-width:1180px}.zwei .haus{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 14px;padding:16px}.zwei .voll{grid-column:1/-1}.zwei #rechts{grid-column:2;grid-row:3/span 2;align-self:start;position:sticky;top:16px}.zwei #status{grid-column:1/-1}.zwei .neben-karte:first-child{margin-top:0}.netz{max-width:460px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:374px){.auf b{font-size:19px}.feld{padding:6px 16px}.los{padding:0 18px}}
 </style></head><body>
 <div class="licht" aria-hidden="true"></div><div class="oben" aria-hidden="true"></div>
-<main class="seite">
+<main class="seite zwei">
 <div class="haus">
-<nav class="wahl" aria-label="Bereich"><a href="./" aria-current="page">Kraft</a><a href="bjj.html">BJJ</a></nav>
+<div class="voll"><nav class="wahl" aria-label="Bereich"><a href="./" aria-current="page">Kraft</a><a href="bjj.html">BJJ</a></nav>
 <nav class="kw" id="kw" aria-label="Kalenderwoche wählen"></nav>
-<p class="wtag" id="wtag"></p>
-<header class="kopf" id="kopf"></header>
-<div class="feld" id="liste"></div><p class="neben" id="status" role="status"></p></div></main>
+<div class="tage" id="tage" role="group" aria-label="Tag wählen"></div></div>
+<header class="kopf voll" id="kopf"></header>
+<div class="feld" id="liste"></div>
+<div id="rechts"><section class="feld neben-karte" id="aktiv" aria-label="Aktivität"></section>
+<section class="feld neben-karte" id="mehr"></section></div>
+<p class="neben" id="status" role="status"></p></div></main>
 <div class="uhr" id="uhr"></div>
 <script>
 {
@@ -119,63 +140,109 @@ const dauer=x=>x.u.reduce((a,u)=>a+U[u[0]].s,0)+(x.u.length-1)*WECHSEL+PAUSE;
 /*ENDE*/
 const $=id=>document.getElementById(id),TAG=864e5;
 const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},merke=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-// Kalenderwochen: Start ist Montag, 4. Januar 2027 (KW1)
-const START=Date.UTC(2027,0,4),LETZTE=103;
+// Kalenderwochen: Start ist Montag, 28. Dezember 2026 (KW53); der Zyklus beginnt mit KW1
+const START=Date.UTC(2026,11,28),LETZTE=104;
 const heute=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
 const aktuell=()=>Math.min(LETZTE,Math.max(0,Math.floor((heute()-START)/TAG/7)));
 const nr=n=>{const d=new Date(START+n*7*TAG+3*TAG);return 1+Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/TAG/7)};
 const dat=(t,o)=>new Intl.DateTimeFormat("de-CH",{timeZone:"UTC",...o}).format(t);
-let n=aktuell();
-const x=()=>plan[n%plan.length];
+const iso=d=>new Date(d).toISOString().slice(0,10),woche=d=>Math.floor((d-START)/TAG/7);
+let n=aktuell(),sel=heute(); // gezeigte Woche und gewählter Tag
+// KW53 zeigt schon den Plan von KW1, danach läuft die Reihe normal
+const x=()=>plan[n?(n-1)%plan.length:0];
 // Gewichte liegen auf dem Gerät (localStorage)
 const kg=lies("gewichte",{});
 const fmt=v=>v==null?"":String(v).replace(".",",");
 // Langhantel in Schritten von 2,5 kg, sonst 1 kg; das Feld nimmt jede Zahl
 const schritt=id=>U[id].g.startsWith("Stange")?2.5:1;
-const st=id=>`<div class="st" role="group" aria-label="${U[id].n}: Gewicht"><button type="button" data-w="${id}" data-r="-1" aria-label="${fmt(schritt(id))} kg weniger">−</button><label><input data-id="${id}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" aria-label="${U[id].n}: Gewicht in kg" value="${fmt(kg[id])}">kg</label><button type="button" data-w="${id}" data-r="1" aria-label="${fmt(schritt(id))} kg mehr">+</button></div>`;
+const st=id=>`<div class="st" role="group" aria-label="${U[id].n}: Gewicht"><button type="button" data-w="${id}" data-r="-1" aria-label="${fmt(schritt(id))} kg weniger">−</button><label><input data-id="${id}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" aria-label="${U[id].n}: Gewicht in kg" value="${fmt(kgTag(id))}">kg</label><button type="button" data-w="${id}" data-r="1" aria-label="${fmt(schritt(id))} kg mehr">+</button></div>`;
 const sag=t=>$("status").textContent=t;
-const zeigeKg=id=>document.querySelectorAll(`input[data-id="${id}"]`).forEach(i=>{if(i!==document.activeElement)i.value=fmt(kg[id])});
-const setz=(id,v)=>{v=!v||v<0?null:Math.min(500,Math.max(0,Math.round(v*100)/100));if((kg[id]??null)===v){zeigeKg(id);return}kg[id]=v;zeigeKg(id);const h=wdh[heuteKey()]?.[id];if(h){h.kg=v;merke("wiederholungen",wdh)}sag(merke("gewichte",kg)?"":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.()};
-document.addEventListener("change",e=>{const i=e.target.closest("input[data-id]");if(!i)return;const t=i.value.trim().replace(",",".");if(t!==""&&isNaN(+t)){i.value=fmt(kg[i.dataset.id]);return}setz(i.dataset.id,t===""?null:+t);i.value=fmt(kg[i.dataset.id])});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)setz(b.dataset.w,(kg[b.dataset.w]||0)+b.dataset.r*schritt(b.dataset.w))});
+const zeigeKg=id=>document.querySelectorAll(`input[data-id="${id}"]`).forEach(i=>{if(i!==document.activeElement)i.value=fmt(kgTag(id))});
+const setz=(id,v)=>{v=!v||v<0?null:Math.min(500,Math.max(0,Math.round(v*100)/100));const h=wdh[tagKey()]?.[id];
+if(h)h.kg=v;if(sel===heute()||!h||!Object.keys(wdh).some(d=>d>tagKey()&&wdh[d][id]))kg[id]=v;
+zeigeKg(id);aktiv();sag(merke("gewichte",kg)&&merke("wiederholungen",wdh)?"":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.()};
+document.addEventListener("change",e=>{const i=e.target.closest("input[data-id]");if(!i)return;const t=i.value.trim().replace(",",".");if(t!==""&&isNaN(+t)){i.value=fmt(kgTag(i.dataset.id));return}setz(i.dataset.id,t===""?null:+t);i.value=fmt(kgTag(i.dataset.id))});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)setz(b.dataset.w,(kgTag(b.dataset.w)||0)+b.dataset.r*schritt(b.dataset.w))});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches?.("input[data-id],input[data-wdh]"))e.target.blur()});
 // Wiederholungen je Tag und Übung: {"2027-01-04":{rudern_stange:{w:[13,9],kg:40}}}, nur auf dem Gerät
-const wdh=lies("wiederholungen",{}),heuteKey=()=>new Date(heute()).toISOString().slice(0,10);
+const wdh=lies("wiederholungen",{}),tage=lies("tage",{}),tagKey=()=>iso(sel);
+for(const d in tage)if(Array.isArray(tage[d]))tage[d]=Object.fromEntries(tage[d].map(k=>[k,1])); // ganz frühe Fassung
+// Einmaliger Nachtrag des ersten Trainings; überschreibt nichts
+if(!lies("nachtrag",0)){const d=wdh["2027-01-02"]??={};d.umsetzen_druecken??={w:[6,5,5,5],kg:null};d.rudern_stange??={w:[13,9,8,8],kg:null};if(merke("wiederholungen",wdh))merke("nachtrag",1)}
+const kraft=d=>!!(tage[d]?.kraft||wdh[d]&&Object.keys(wdh[d]).length);
 const feld=(id,i,v,ziel)=>`<input data-wdh="${id}" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="${ziel}" aria-label="${U[id].n}: geschafft in Runde ${i+1}" value="${v}">`;
-const felder=(id,ziel)=>[...(wdh[heuteKey()]?.[id]?.w||[]),""].map((v,i)=>feld(id,i,v,ziel)).join("");
-const zuletzt=id=>{const k=Object.keys(wdh).filter(d=>d<heuteKey()&&wdh[d][id]).sort().pop();if(!k)return"";const e=wdh[k][id];return `<p class="neben">Letztes Mal, ${dat(Date.parse(k),{day:"numeric",month:"long"})}: ${e.w.join(", ")}${e.kg?` mit ${fmt(e.kg)} kg`:""}.</p>`};
+const felder=(id,ziel)=>[...(wdh[tagKey()]?.[id]?.w||[]),""].map((v,i)=>feld(id,i,v,ziel)).join("");
+const vorher=id=>{const k=Object.keys(wdh).filter(d=>d<tagKey()&&wdh[d][id]).sort().pop();return k&&{d:k,...wdh[k][id]}};
+const satz=e=>e.w.join(", ")+(e.kg?` mit ${fmt(e.kg)} kg`:"");
+const zuletzt=id=>{const e=vorher(id);return e?`<p class="neben">Letztes Mal, ${dat(Date.parse(e.d),{day:"numeric",month:"long"})}: ${satz(e)}.</p>`:""};
+// Gewicht des gewählten Tages; ohne Eintrag das zuletzt benutzte
+const kgTag=id=>wdh[tagKey()]?.[id]?.kg??(sel===heute()?kg[id]:vorher(id)?.kg??kg[id])??null;
 document.addEventListener("input",e=>{const i=e.target.closest("input[data-wdh]");if(!i)return;
 i.value=i.value.replace(/\D/g,"");
-const id=i.dataset.wdh,box=i.parentElement,alle=[...box.children],w=alle.filter(a=>a.value!=="").map(a=>+a.value),k=heuteKey();
-if(w.length)(wdh[k]??={})[id]={w,kg:kg[id]??null};else if(wdh[k]){delete wdh[k][id];if(!Object.keys(wdh[k]).length)delete wdh[k]}
+const id=i.dataset.wdh,box=i.parentElement,alle=[...box.children],w=alle.filter(a=>a.value!=="").map(a=>+a.value),k=tagKey();
+if(w.length)(wdh[k]??={})[id]={w,kg:kgTag(id)};else if(wdh[k]){delete wdh[k][id];if(!Object.keys(wdh[k]).length)delete wdh[k]}
 if(alle.at(-1).value!=="")box.insertAdjacentHTML("beforeend",feld(id,alle.length,"",i.placeholder));
-sag(merke("wiederholungen",wdh)?"":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.()});
+sag(merke("wiederholungen",wdh)?"":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");navigator.storage?.persist?.();zeigeTage();aktiv()});
 // Geleerte Felder erst nach dem Verlassen schliessen, sonst springt die Tastatur weg
 document.addEventListener("focusout",e=>{const i=e.target.closest?.("input[data-wdh]");if(i&&!i.parentElement.contains(e.relatedTarget)){const b=i.parentElement;b.innerHTML=felder(i.dataset.wdh,i.placeholder)}});
 // Woche
-const sack=`<svg viewBox="0 0 320 170" role="img" aria-label="Skizze: Person umklammert den Boxsack" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M190 0V22" stroke-width="4"/><rect x="164" y="22" width="52" height="122" rx="14" stroke="#8f8f8f"/><circle cx="139" cy="38" r="13"/><path d="M143 62L133 106L148 134L138 160M133 106L112 134L98 160M144 66C160 80 190 84 222 74"/></svg>`;
+const sack=`<svg viewBox="0 0 320 170" role="img" aria-label="Skizze: Person umklammert den Boxsack" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M190 0V22" stroke-width="4"/><rect x="164" y="22" width="52" height="122" rx="14" stroke="#8f8f8f"/><circle cx="139" cy="38" r="13"/><path d="M143 62L133 106L148 134L138 160M133 106L112 134L98 160M144 66C160 80 190 84 222 74"/></svg>`;
 const bild=f=>`<img loading="lazy" alt="" src="bilder/${f}.jpg">`;
 const zeige=()=>{
 $("kw").innerHTML=[-2,-1,0,1,2].map(d=>{const m=n+d;return m<0||m>LETZTE?`<span aria-hidden="true">${nr(m)}</span>`:`<button type="button" data-n="${m}" aria-label="Kalenderwoche ${nr(m)}"${d?"":' class="jetzt" aria-current="true"'}>${d?"":"KW"}${nr(m)}</button>`}).join("");
-const mo=START+n*7*TAG,wo=heute()<START&&!n?"Startet am Montag, 4. Januar":(n===aktuell()?"Diese Woche, ":"")+dat(mo,{day:"numeric",month:"long"})+" bis "+dat(mo+6*TAG,{day:"numeric",month:"long"});
-$("wtag").textContent=dat(heute(),{weekday:"long",day:"numeric",month:"long"});
-$("kopf").innerHTML=`<h1>${x().h}</h1><p>Rund ${Math.round(dauer(x())/60)} Minuten je Runde, mit Pause</p>`;
-$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><div class="kg"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span>${w} ${ein}</span></button>${u.g?st(id):""}</div><div class="wdh" role="group" aria-label="${u.n}: geschaffte ${ein===J||ein===W?"Wiederholungen":"Sekunden"} je Runde">${felder(id,w.match(/\d+(?=\D*$)/)[0])}</div><div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p>${zuletzt(id)}<p class="neben">${u.g?`Gewicht: ${u.g}. `:""}Ersatz: ${u.e}.</p></div></article>`}).join("");
-uhr()};
+zeigeTage();
+$("kopf").innerHTML=`<h1>${x().h}</h1><p>${sel===heute()?"Heute, ":""}${dat(sel,{weekday:"long",day:"numeric",month:"long"})}</p><p>Rund ${Math.round(dauer(x())/60)} Minuten je Runde, mit Pause</p>`;
+$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><div class="kg"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span>${w} ${ein}</span>${sel<=heute()&&vorher(id)?`<span>Letztes Mal ${satz(vorher(id))}</span>`:""}</button>${u.g?st(id):""}</div>${sel>heute()?"":`<div class="wdh" role="group" aria-label="${u.n}: geschaffte ${ein===J||ein===W?"Wiederholungen":"Sekunden"} je Runde">${felder(id,w.match(/\d+(?=\D*$)/)[0])}</div>`}<div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p>${zuletzt(id)}<p class="neben">${u.g?`Gewicht: ${u.g}. `:""}Ersatz: ${u.e}.</p></div></article>`}).join("");
+uhr();aktiv()};
+const zeigeTage=()=>{$("tage").innerHTML=["Mo","Di","Mi","Do","Fr","Sa","So"].map((w,i)=>{const d=START+(n*7+i)*TAG,k=iso(d);return `<button type="button" data-d="${d}" class="${kraft(k)?"ja":""}${d===heute()?" heute":""}" aria-pressed="${d===sel}" aria-label="${dat(d,{weekday:"long",day:"numeric",month:"long"})}${kraft(k)?", trainiert":""}">${w}<b>${new Date(d).getUTCDate()}</b></button>`}).join("")};
+// Aktivität: nur Krafttage, je Spalte eine Woche
+const WOCHEN=18;
+const aktiv=()=>{const h=heute(),jetzt=aktuell(),ab=Math.max(0,jetzt-WOCHEN+1),k=tagKey();
+const inWoche=m=>[0,1,2,3,4,5,6].filter(i=>kraft(iso(START+(m*7+i)*TAG))).length;
+const alle=[...new Set([...Object.keys(wdh),...Object.keys(tage)])].filter(kraft),monat=iso(h).slice(0,7);
+let serie=0;for(let m=jetzt-(inWoche(jetzt)?0:1);m>=0&&inWoche(m);m--)serie++;
+const fest=!!(wdh[k]&&Object.keys(wdh[k]).length);
+$("aktiv").innerHTML=`<div class="kzeile"><h2 class="karte-t">Krafttage</h2>${sel>h?"":fest?"":`<button type="button" class="markier" id="markier" aria-pressed="${kraft(k)}">${kraft(k)?"Trainiert":sel===h?"Heute trainiert":"An diesem Tag trainiert"}</button>`}</div>
+<div class="zahlen"><div><b>${inWoche(jetzt)}</b><span>diese Woche</span></div><div><b>${alle.filter(d=>d.startsWith(monat)).length}</b><span>${dat(h,{month:"long"})}</span></div><div><b>${serie}</b><span>${serie===1?"Woche":"Wochen"} am Stück</span></div></div>
+<div class="netz">${Array.from({length:WOCHEN*7},(_,i)=>{const d=START+(ab*7+i)*TAG,a=kraft(iso(d));return d>h?"<i></i>":`<button type="button" data-d="${d}" class="${a?"ja":""}${d===sel?" hier":""}" aria-label="${dat(d,{day:"numeric",month:"long"})}${a?", trainiert":""}"></button>`}).join("")}</div>
+<div class="netz-m"><span>${dat(START+ab*7*TAG,{day:"numeric",month:"long"})}</span><span>${dat(START+((ab+WOCHEN)*7-1)*TAG,{day:"numeric",month:"long"})}</span></div>`;
+// Bestwerte: schwerstes Gewicht, bei Gleichstand die meisten Wiederholungen in einer Runde
+const best={};for(const d in wdh)for(const id in wdh[d]){if(!U[id])continue;const e=wdh[d][id],v=[e.kg||0,Math.max(...e.w)];if(!best[id]||v[0]>best[id][0]||v[0]===best[id][0]&&v[1]>best[id][1])best[id]=v}
+const auf=$("mehr").querySelector("details")?.open;
+$("mehr").innerHTML=`<details${auf?" open":""}><summary class="karte-t">Bestwerte und Sicherung</summary><ul class="best">${Object.entries(best).map(([id,[g,w]])=>`<li>${U[id].n}<span>${g?fmt(g)+" kg, ":""}${w} ${id==="nacken"?"s":"Wdh."}</span></li>`).join("")}</ul><p class="neben">Alles liegt nur auf diesem Gerät. Sichere es ab und zu in iCloud Drive, dann zeigt es auch dein Dashboard am Mac.</p><div class="knoepfe"><button type="button" class="markier" id="sichern">Sichern</button><button type="button" class="markier" id="laden">Wiederherstellen</button><input type="file" id="datei" accept=".json,application/json" hidden aria-label="Sicherung wählen"></div></details>`};
+const waehle=d=>{d=+d;if(d===sel&&woche(d)===n)return;sel=d;n=woche(d);zeige()};
+for(const o of ["tage","aktiv"])$(o).addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;waehle(b.dataset.d);$(o).querySelector(`[data-d="${sel}"]`)?.focus({preventScroll:true})});
+$("aktiv").addEventListener("click",e=>{if(!e.target.closest("#markier"))return;const k=tagKey(),m={...tage[k]};if(m.kraft)delete m.kraft;else m.kraft=40;if(Object.keys(m).length)tage[k]=m;else delete tage[k];
+sag(merke("tage",tage)?"":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.");zeigeTage();aktiv();$("markier")?.focus({preventScroll:true})});
+// Sicherung als Datei: auf dem iPhone über Teilen nach iCloud Drive
+const istTag=d=>/^\d{4}-\d\d-\d\d$/.test(d),istObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
+$("mehr").addEventListener("click",async e=>{if(e.target.closest("#laden"))return $("datei").click();if(!e.target.closest("#sichern"))return;
+const f=new File([JSON.stringify({art:"kraftplan",stand:new Date().toISOString(),wiederholungen:wdh,gewichte:kg,tage})],"kraftplan.json",{type:"application/json"});
+try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}}catch(x){if(x.name!=="AbortError")sag("Sichern hat nicht geklappt.")}});
+$("mehr").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;e.target.value="";
+try{const b=JSON.parse(await f.text());if(b.art!=="kraftplan"||!istObj(b.wiederholungen))throw 0;
+for(const d in b.wiederholungen)if(istTag(d)&&istObj(b.wiederholungen[d]))for(const id in b.wiederholungen[d]){const v=b.wiederholungen[d][id];if(U[id]&&Array.isArray(v?.w)&&v.w.length&&v.w.every(Number.isFinite))(wdh[d]??={})[id]??={w:v.w,kg:Number.isFinite(v.kg)?v.kg:null}}
+for(const d in b.tage||{})if(istTag(d)&&istObj(b.tage[d]))tage[d]={...b.tage[d],...tage[d]};
+for(const id in b.gewichte||{})if(U[id]&&Number.isFinite(b.gewichte[id]))kg[id]??=b.gewichte[id];
+const ok=merke("wiederholungen",wdh)&&merke("tage",tage)&&merke("gewichte",kg);zeige();sag(ok?"Sicherung ergänzt. Vorhandene Einträge sind geblieben.":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.")}catch{sag("Das ist keine Kraftplan-Sicherung.")}});
 $("liste").addEventListener("click",e=>{const k=e.target.closest(".auf");if(!k)return;const a=k.getAttribute("aria-expanded")!=="true";k.setAttribute("aria-expanded",a);$(k.getAttribute("aria-controls")).hidden=!a});
-const geh=m=>{if(m<0||m>LETZTE||m===n)return;n=m;zeige();$("kw").querySelector(".jetzt").focus({preventScroll:true})};
+const geh=m=>{if(m<0||m>LETZTE||m===n)return;n=m;
+// Diese Woche: heute. Vergangene: letzter Krafttag, sonst Sonntag. Kommende: Montag
+const t7=[6,5,4,3,2,1,0].map(i=>START+(m*7+i)*TAG);sel=m===aktuell()?heute():m>aktuell()?t7[6]:t7.find(d=>kraft(iso(d)))??t7[0];zeige();$("kw").querySelector(".jetzt").focus({preventScroll:true})};
 $("kw").addEventListener("click",e=>{const k=e.target.closest("[data-n]");if(k)geh(+k.dataset.n)});
 $("kw").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")geh(n-1);if(e.key==="ArrowRight")geh(n+1)});
 let wx=null;$("kw").addEventListener("pointerdown",e=>wx=e.clientX);addEventListener("pointerup",e=>{if(wx==null)return;const d=e.clientX-wx;wx=null;if(Math.abs(d)>35)geh(n+(d<0?1:-1))});
 // Runden und Pausenuhr; hält auch, wenn die Seite neu lädt
 let t=lies("training",null);if(!t||t.tag!==heute())t=null;
+// Beendetes Training zählt als Krafttag
+const zaehle=()=>{if(!t?.ende||!t.f)return;const k=iso(t.tag);tage[k]={...tage[k],kraft:Math.max(1,Math.round((t.ende-t.an)/6e4))};merke("tage",tage);zeigeTage();aktiv()};
 let ton=null,sperre=null;
 const piep=()=>{try{for(const [i,f] of [[0,660],[.22,880]]){const o=ton.createOscillator(),g=ton.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ton.currentTime+i);g.gain.exponentialRampToValueAtTime(.001,ton.currentTime+i+.2);o.connect(g).connect(ton.destination);o.start(ton.currentTime+i);o.stop(ton.currentTime+i+.2)}}catch{}try{navigator.vibrate?.([200,100,200])}catch{}};
 const wach=async()=>{try{ton??=new AudioContext();ton.resume()}catch{}try{sperre=await navigator.wakeLock.request("screen")}catch{}};
 const uhr=()=>{
 const f=t?.f??0,rest=t?.bis?Math.ceil((t.bis-Date.now())/1000):0,fertig=!!t?.ende;
 const [a,k,c]=!t?[]:fertig?[`${f} ${f===1?"Runde":"Runden"} in ${(m=>m+(m===1?" Minute":" Minuten"))(Math.max(1,Math.round((t.ende-t.an)/6e4)))}`,"Schliessen","neu"]:rest>0?[`${Math.floor(rest/60)}:${String(rest%60).padStart(2,"0")}`,"Weiter","weiter"]:[`Runde ${f+1}`,"Runde fertig","fertig"];
-$("uhr").classList.toggle("bereit",!t);
+$("uhr").classList.toggle("bereit",!t);$("uhr").hidden=!t&&sel!==heute();
 $("uhr").innerHTML=t?`<div class="punkte" role="group" aria-label="Runden">${Array.from({length:f+!fertig},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="Runde ${i+1}" aria-pressed="${i<f}"></button>`).join("")}</div><div class="zeile${c==="weiter"?" pause":""}"><strong>${a}</strong><div class="taten">${fertig?"":`<button type="button" class="ende" data-c="ende">Beenden</button>`}<button type="button" class="los" data-c="${c}">${k}</button></div></div>`:`<button type="button" class="los" data-c="start">Training starten</button>`};
 const sichern=()=>{merke("training",t);uhr()};
 const stelle=f=>{const auf=f>t.f;t.f=f;t.bis=auf?Date.now()+PAUSE*1000:0;delete t.ende};
@@ -184,7 +251,7 @@ const c=k?.dataset.c;
 if(c==="neu"||c==="ende"&&!t.f){t=null;sperre?.release?.();sichern();$("uhr").querySelector(".los").focus({preventScroll:true});return}
 if(c!=="ende")wach();
 if(!t)t={tag:heute(),an:Date.now(),f:0,bis:0};
-if(p){const i=+p.dataset.p;stelle(t.f===i?i-1:i)}else if(c==="fertig")stelle(t.f+1);else if(c==="weiter")t.bis=0;else if(c==="ende"){t.bis=0;t.ende=Date.now();sperre?.release?.()}
+if(p){const i=+p.dataset.p;stelle(t.f===i?i-1:i)}else if(c==="fertig")stelle(t.f+1);else if(c==="weiter")t.bis=0;else if(c==="ende"){t.bis=0;t.ende=Date.now();sperre?.release?.();zaehle()}
 sichern();($("uhr").querySelector(p?`[data-p="${p.dataset.p}"]`:".los")||$("uhr").querySelector(".los")).focus({preventScroll:true})});
 setInterval(()=>{if(!t?.bis)return;const r=Math.ceil((t.bis-Date.now())/1000);if(r<=0){t.bis=0;if(r>-5)piep();sichern()}else{const s=document.querySelector(".pause strong");if(s)s.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`}},250);
 zeige();

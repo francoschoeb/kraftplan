@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="15">
+<meta name="version" content="16">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -96,19 +96,18 @@ untergriff:{n:"Klimmzug im Untergriff mit Gewicht",w:"Handflächen zu dir.",e:"O
 bodendruecken:{n:"Bodendrücken",w:"Rückenlage am Boden, beide Kurzhanteln hochdrücken.",e:"Liegestütz mit Rucksack",b:"druecken",s:30,g:"je Kurzhantel",f:"dumbbell-floor-press",h:"Foto mit einem Arm, du drückst beide gleichzeitig."},
 split:{n:"Bulgarian Split Squat",w:"Hinterer Fuss auf der Bank, Kurzhanteln in den Händen, tief gehen.",e:"Ausfallschritt rückwärts",b:"beine",s:60,g:"je Kurzhantel",f:"split-squat-with-dumbbells"},
 umsetzen_druecken:{n:"Umsetzen und Drücken",w:"Stange in einem Zug vom Boden auf die Schultern, dann über den Kopf. Bauch und Gesäss fest. Jede Wiederholung beginnt am Boden.",e:"Einarmig mit Kurzhantel, 4 je Seite",b:"druecken",s:30,g:"Stange und Scheiben",f:"clean-and-press"},
-ausfallschritt:{n:"Ausfallschritt",w:"Stange nach dem Rudern nochmals umsetzen und über den Kopf in den Nacken legen, oder vorne auf den Schultern lassen. Grosser Schritt, hinteres Knie knapp über den Boden. Gleiches Gewicht wie beim Umsetzen.",e:"Mit Kurzhantel vor der Brust",b:"beine",s:40,g:"Stange und Scheiben",f:"barbell-lunge"},
+ausfallschritt_kh:{n:"Ausfallschritt rückwärts",w:"Eine Kurzhantel mit beiden Händen vor der Brust halten. Grosser Schritt nach hinten, hinteres Knie knapp über den Boden, mit dem vorderen Bein wieder hoch. Zuerst alle auf einer Seite, dann die andere.",e:"Ohne Gewicht, 12 je Seite",b:"beine",s:50,g:"Kurzhantel",f:"dumbbell-rear-lunge",h:"Foto mit zwei Kurzhanteln, du hältst nur eine vor der Brust."},
 rudern_stange:{n:"Vorgebeugtes Rudern",w:"Oberkörper weit vorbeugen, Rücken gerade, Stange zum Bauch ziehen. Gleiches Gewicht wie beim Umsetzen.",e:"Einarmig mit Kurzhantel, 6 je Seite",b:"ziehen",s:25,g:"Stange und Scheiben",f:"bent-over-barbell-row"},
 kreuzheben_einbein:{n:"Einbeiniges Kreuzheben",w:"Ein Bein geht gestreckt nach hinten, Rücken gerade, Stange nah am Standbein. Gleiches Gewicht wie beim Umsetzen, oder leichter, wenn du wackelst.",e:"Mit Kurzhantel, eine Hand an der Wand",b:"beine",s:50,g:"Stange und Scheiben",f:"one-legged-deadlift",h:"Foto mit Kugelhantel, du nimmst die Langhantel."},
 druecken_einarmig:{n:"Einarmig stehend drücken",w:"Kurzhantel von der Schulter gerade über den Kopf. Bauch fest, nicht zur Seite lehnen.",e:"Liegestütz mit Rucksack, 8 Wiederholungen",b:"druecken",s:45,g:"Kurzhantel",f:"one-arm-shoulder-press"},
-beinheben:{n:"Beinheben im Hang",w:"An der Klimmzugstange hängen, Beine ohne Schwung anheben, langsam senken.",e:"Knie statt Beine anheben",b:"rumpf",s:25,f:"hanging-leg-raise"},
-ausrollen:{n:"Ausrollen mit der Stange",w:"Auf den Knien, Hände an der Stange, Scheiben bleiben drauf. Langsam nach vorne rollen und mit dem Bauch zurückziehen. Nur so weit, wie der Rücken nicht durchhängt.",e:"Beinheben im Hang, 8 Wiederholungen",b:"rumpf",s:30,f:"barbell-ab-rollout"},
+beinheben:{n:"Beinheben im Hang",w:"An die Klimmzugstange hängen, Beine ohne Schwung so hoch ziehen, wie es geht, langsam senken.",e:"Knie statt Beine anheben",b:"rumpf",s:25,f:"hanging-leg-raise"},
 handgelenk:{n:"Unterarm-Curls",w:"Stange hinter dir vom Boden heben, Handflächen nach hinten. Arme bleiben gestreckt, nur die Handgelenke rollen die Stange hoch, langsam senken.",e:"Sitzend mit Kurzhantel, Unterarm auf dem Oberschenkel, 12 je Seite",b:"unterarme",s:30,g:"Stange und Scheiben",f:"behind-back-wrist-curl"},
 nacken:{n:"Nacken gegen die Hand",w:"Mit der Hand gegen den Kopf drücken, der Kopf hält dagegen und bewegt sich nicht. Je 10 s vorne, hinten, links und rechts. Druck langsam aufbauen, weiteratmen.",e:"Nur halber Druck, wenn der Nacken müde ist",b:"nacken",s:45,f:["isometric-neck-front-back-0","isometric-neck-front-back-1","isometric-neck-sides-0","isometric-neck-sides-1"]}};
 // u: [Übung, Wiederholungen, Einheit, andere Ausführung]; die Reihe beginnt nach der letzten Woche von vorn
 const W="Wdh.",J="je Seite";
 const plan=[
-{h:"Eine Stange",u:[["umsetzen_druecken","4",W],["rudern_stange","8",W],["ausfallschritt","5",J],["handgelenk","12",W],["ausrollen","8",W],["nacken","10 s","je Richtung"]]},
-{h:"Ausheben",u:[["zercher","5",W],["klimmzug_gewicht","4",W],["druecken_einarmig","5",J],["beinheben","8",W]]},
+{h:"Eine Stange",u:[["umsetzen_druecken","5",W],["rudern_stange","8",W],["ausfallschritt_kh","8",J],["beinheben","8",W],["handgelenk","12",W],["nacken","10 s","je Richtung"]]},
+{h:"Ausheben",u:[["umsetzen_druecken","5",W],["rudern_stange","8",W],["zercher","5",W],["klimmzug_gewicht","4",W],["beinheben","8",W],["handgelenk","12",W]]},
 {h:"Umsetzen und Beugen",u:[["umsetzen","1+3",W],["untergriff","4",W],["kreuzheben_einbein","5",J],["liegestuetz_gewicht","8",W]]},
 {h:"Leichte Woche",u:[["kniebeuge_kh","8",W],["klimmzug","5",W],["liegestuetz","10",W],["rueckenstrecker","10",W]]}];
 const RUNDEN=5,PAUSE=120,AUFW=8,WECHSEL=20;

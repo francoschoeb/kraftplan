@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="20">
+<meta name="version" content="21">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -236,7 +236,9 @@ $("kw").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")geh(n-1);if(e.key=
 let wx=null;$("kw").addEventListener("pointerdown",e=>wx=e.clientX);addEventListener("pointerup",e=>{if(wx==null)return;const d=e.clientX-wx;wx=null;if(Math.abs(d)>35)geh(n+(d<0?1:-1))});
 // Runden und Pausenuhr; hält auch, wenn die Seite neu lädt
 const offen=t=>!!t&&!t.ende&&Date.now()-t.an<4*36e5; // über Mitternacht läuft das Training weiter
-let t=lies("training",null);if(!t||t.tag!==heute()&&!offen(t))t=null;
+let t=lies("training",null);if(t&&t.tag!==heute()&&!offen(t)){ // «Beenden» vergessen: der Tag zählt trotzdem
+if(!t.ende&&t.f>0&&!kraft(iso(t.tag))){const k=iso(t.tag);tage[k]={...tage[k],kraft:40};merke("tage",tage)}
+t=null;merke("training",t)}
 // Beendetes Training zählt als Krafttag
 const zaehle=()=>{if(!t?.ende||!t.f)return;const k=iso(t.tag);tage[k]={...tage[k],kraft:Math.max(1,Math.round((t.ende-t.an)/6e4))};merke("tage",tage);zeigeTage();aktiv()};
 let ton=null,sperre=null;

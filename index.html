@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="19">
+<meta name="version" content="20">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -235,7 +235,8 @@ $("kw").addEventListener("click",e=>{const k=e.target.closest("[data-n]");if(k)g
 $("kw").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")geh(n-1);if(e.key==="ArrowRight")geh(n+1)});
 let wx=null;$("kw").addEventListener("pointerdown",e=>wx=e.clientX);addEventListener("pointerup",e=>{if(wx==null)return;const d=e.clientX-wx;wx=null;if(Math.abs(d)>35)geh(n+(d<0?1:-1))});
 // Runden und Pausenuhr; hält auch, wenn die Seite neu lädt
-let t=lies("training",null);if(!t||t.tag!==heute())t=null;
+const offen=t=>!!t&&!t.ende&&Date.now()-t.an<4*36e5; // über Mitternacht läuft das Training weiter
+let t=lies("training",null);if(!t||t.tag!==heute()&&!offen(t))t=null;
 // Beendetes Training zählt als Krafttag
 const zaehle=()=>{if(!t?.ende||!t.f)return;const k=iso(t.tag);tage[k]={...tage[k],kraft:Math.max(1,Math.round((t.ende-t.an)/6e4))};merke("tage",tage);zeigeTage();aktiv()};
 let ton=null,sperre=null;
@@ -256,13 +257,14 @@ if(!t)t={tag:heute(),an:Date.now(),f:0,bis:0};
 if(p){const i=+p.dataset.p;stelle(t.f===i?i-1:i)}else if(c==="fertig")stelle(t.f+1);else if(c==="weiter")t.bis=0;else if(c==="ende"){t.bis=0;t.ende=Date.now();sperre?.release?.();zaehle()}
 sichern();($("uhr").querySelector(p?`[data-p="${p.dataset.p}"]`:".los")||$("uhr").querySelector(".los")).focus({preventScroll:true})});
 setInterval(()=>{if(!t?.bis)return;const r=Math.ceil((t.bis-Date.now())/1000);if(r<=0){t.bis=0;if(r>-600)piep();sichern()}else{const s=document.querySelector(".pause strong");if(s)s.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`}},250);
+if(t&&t.tag!==sel){sel=t.tag;n=woche(sel)}
 zeige();
 try{localStorage.removeItem("strava");localStorage.removeItem("laeufe")}catch{} // Zugang aus Fassung 7 bis 10 entfernen
 // Offline und Aktualisierung: beim Öffnen und bei jeder Rückkehr nach neuer Fassung schauen
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const VERSION=document.querySelector("meta[name=version]").content;let tag=heute();
 const schau=async()=>{if(document.hidden)return;
-if(tag!==heute()){location.reload();return}
+if(tag!==heute()&&!offen(t)){location.reload();return}
 try{const h=await(await fetch("index.html",{cache:"no-cache"})).text(),v=h.match(/name="version" content="([^"]+)"/)?.[1];
 if(v&&v!==VERSION&&sessionStorage.neu!==v&&!document.activeElement?.matches("input")){sessionStorage.neu=v;location.reload()}}catch{}};
 document.addEventListener("visibilitychange",()=>{schau();if(!document.hidden&&t&&!t.ende)navigator.wakeLock?.request("screen").then(w=>sperre=w).catch(()=>{})});schau();

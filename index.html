@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wrestling Kraftplan</title>
-<meta name="version" content="18">
+<meta name="version" content="19">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Kraftplan">
@@ -141,7 +141,7 @@ const dauer=x=>x.u.reduce((a,u)=>a+U[u[0]].s,0)+(x.u.length-1)*WECHSEL+PAUSE;
 const $=id=>document.getElementById(id),TAG=864e5;
 const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},merke=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 // Kalenderwochen: Start ist Montag, 28. Dezember 2026 (KW53); der Zyklus beginnt mit KW1
-const START=Date.UTC(2026,11,28),LETZTE=104;
+const START=Date.UTC(2026,11,28),LETZTE=520;
 const heute=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
 const aktuell=()=>Math.min(LETZTE,Math.max(0,Math.floor((heute()-START)/TAG/7)));
 const nr=n=>{const d=new Date(START+n*7*TAG+3*TAG);return 1+Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/TAG/7)};
@@ -174,6 +174,8 @@ const feld=(id,i,v,ziel)=>`<input data-wdh="${id}" inputmode="numeric" autocompl
 const felder=(id,ziel)=>[...(wdh[tagKey()]?.[id]?.w||[]),""].map((v,i)=>feld(id,i,v,ziel)).join("");
 const vorher=id=>{const k=Object.keys(wdh).filter(d=>d<tagKey()&&wdh[d][id]).sort().pop();return k&&{d:k,...wdh[k][id]}};
 const satz=e=>e.w.join(", ")+(e.kg?` mit ${fmt(e.kg)} kg`:"");
+// Ab drei Runden, alle mit den vorgegebenen Wiederholungen: Zeit für mehr Gewicht
+const mehr=(id,ziel)=>{const e=vorher(id);return U[id].g&&e&&e.w.length>2&&e.w.every(z=>z>=ziel)};
 const zuletzt=id=>{const e=vorher(id);return e?`<p class="neben">Letztes Mal, ${dat(Date.parse(e.d),{day:"numeric",month:"long"})}: ${satz(e)}.</p>`:""};
 // Gewicht des gewählten Tages; ohne Eintrag das zuletzt benutzte
 const kgTag=id=>wdh[tagKey()]?.[id]?.kg??(sel===heute()?kg[id]:vorher(id)?.kg??kg[id])??null;
@@ -192,7 +194,7 @@ const zeige=()=>{
 $("kw").innerHTML=[-2,-1,0,1,2].map(d=>{const m=n+d;return m<0||m>LETZTE?`<span aria-hidden="true">${nr(m)}</span>`:`<button type="button" data-n="${m}" aria-label="Kalenderwoche ${nr(m)}"${d?"":' class="jetzt" aria-current="true"'}>${d?"":"KW"}${nr(m)}</button>`}).join("");
 zeigeTage();
 $("kopf").innerHTML=`<h1>${x().h}</h1><p>${sel===heute()?"Heute, ":""}${dat(sel,{weekday:"long",day:"numeric",month:"long"})}</p><p>Rund ${Math.round(dauer(x())/60)} Minuten je Runde, mit Pause</p>`;
-$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><div class="kg"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span>${w} ${ein}</span>${sel<=heute()&&vorher(id)?`<span>Letztes Mal ${satz(vorher(id))}</span>`:""}</button>${u.g?st(id):""}</div>${sel>heute()?"":`<div class="wdh" role="group" aria-label="${u.n}: geschaffte ${ein===J||ein===W?"Wiederholungen":"Sekunden"} je Runde">${felder(id,w.match(/\d+(?=\D*$)/)[0])}</div>`}<div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p>${zuletzt(id)}<p class="neben">${u.g?`Gewicht: ${u.g}. `:""}Ersatz: ${u.e}.</p></div></article>`}).join("");
+$("liste").innerHTML=x().u.map(([id,w,ein,anders])=>{const u=U[id],ziel=w.match(/\d+(?=\D*$)/)[0],f=u.f&&(Array.isArray(u.f)?u.f:[u.f+"-0",u.f+"-1"]);return `<article class="ue"><div class="kg"><button type="button" class="auf" aria-expanded="false" aria-controls="f-${id}"><b>${u.n}</b><span>${w} ${ein}</span>${sel<=heute()&&vorher(id)?`<span>Letztes Mal ${satz(vorher(id))}${mehr(id,ziel)?". Nimm etwas mehr Gewicht.":""}</span>`:""}</button>${u.g?st(id):""}</div>${sel>heute()?"":`<div class="wdh" role="group" aria-label="${u.n}: geschaffte ${ein===J||ein===W?"Wiederholungen":"Sekunden"} je Runde">${felder(id,ziel)}</div>`}<div class="info" id="f-${id}" hidden><div class="foto">${f?f.map(bild).join(""):sack}${u.h?`<p>${u.h}</p>`:""}</div><p>${anders||u.w}</p>${zuletzt(id)}<p class="neben">${u.g?`Gewicht: ${u.g}. `:""}Ersatz: ${u.e}.</p></div></article>`}).join("");
 uhr();aktiv()};
 const zeigeTage=()=>{$("tage").innerHTML=["Mo","Di","Mi","Do","Fr","Sa","So"].map((w,i)=>{const d=START+(n*7+i)*TAG,k=iso(d);return `<button type="button" data-d="${d}" class="${kraft(k)?"ja":""}${d===heute()?" heute":""}" aria-pressed="${d===sel}" aria-label="${dat(d,{weekday:"long",day:"numeric",month:"long"})}${kraft(k)?", trainiert":""}">${w}<b>${new Date(d).getUTCDate()}</b></button>`}).join("")};
 // Aktivität: nur Krafttage, je Spalte eine Woche
@@ -209,7 +211,7 @@ $("aktiv").innerHTML=`<div class="kzeile"><h2 class="karte-t">Krafttage</h2>${se
 // Bestwerte: schwerstes Gewicht, bei Gleichstand die meisten Wiederholungen in einer Runde
 const best={};for(const d in wdh)for(const id in wdh[d]){if(!U[id])continue;const e=wdh[d][id],v=[e.kg||0,Math.max(...e.w)];if(!best[id]||v[0]>best[id][0]||v[0]===best[id][0]&&v[1]>best[id][1])best[id]=v}
 const auf=$("mehr").querySelector("details")?.open;
-$("mehr").innerHTML=`<details${auf?" open":""}><summary class="karte-t">Bestwerte und Sicherung</summary><ul class="best">${Object.entries(best).map(([id,[g,w]])=>`<li>${U[id].n}<span>${g?fmt(g)+" kg, ":""}${w} ${id==="nacken"?"s":"Wdh."}</span></li>`).join("")}</ul><p class="neben">Alles liegt nur auf diesem Gerät. Sichere es ab und zu in iCloud Drive, dann zeigt es auch dein Dashboard am Mac.</p><div class="knoepfe"><button type="button" class="markier" id="sichern">Sichern</button><button type="button" class="markier" id="laden">Wiederherstellen</button><input type="file" id="datei" accept=".json,application/json" hidden aria-label="Sicherung wählen"></div></details>`};
+$("mehr").innerHTML=`<details${auf?" open":""}><summary class="karte-t">Bestwerte und Sicherung</summary><ul class="best">${Object.entries(best).map(([id,[g,w]])=>`<li>${U[id].n}<span>${g?fmt(g)+" kg, ":""}${w} ${id==="nacken"?"s":"Wdh."}</span></li>`).join("")}</ul><p class="neben">Alles liegt nur auf diesem Gerät. Sichere es ab und zu in iCloud Drive, dann zeigt es auch dein Dashboard am Mac.${lies("gesichert",0)?` Zuletzt am ${dat(Date.parse(lies("gesichert",0)),{day:"numeric",month:"long"})}.`:""}</p><div class="knoepfe"><button type="button" class="markier" id="sichern">Sichern</button><button type="button" class="markier" id="laden">Wiederherstellen</button><input type="file" id="datei" accept=".json,application/json" hidden aria-label="Sicherung wählen"></div></details>`};
 const waehle=d=>{d=+d;if(d===sel&&woche(d)===n)return;sel=d;n=woche(d);zeige()};
 for(const o of ["tage","aktiv"])$(o).addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;waehle(b.dataset.d);$(o).querySelector(`[data-d="${sel}"]`)?.focus({preventScroll:true})});
 $("aktiv").addEventListener("click",e=>{if(!e.target.closest("#markier"))return;const k=tagKey(),m={...tage[k]};if(m.kraft)delete m.kraft;else m.kraft=40;if(Object.keys(m).length)tage[k]=m;else delete tage[k];
@@ -218,12 +220,12 @@ sag(merke("tage",tage)?"":"Nicht gespeichert. Der Speicher dieses Browsers ist g
 const istTag=d=>/^\d{4}-\d\d-\d\d$/.test(d),istObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
 $("mehr").addEventListener("click",async e=>{if(e.target.closest("#laden"))return $("datei").click();if(!e.target.closest("#sichern"))return;
 const f=new File([JSON.stringify({art:"kraftplan",stand:new Date().toISOString(),wiederholungen:wdh,gewichte:kg,tage})],"kraftplan.json",{type:"application/json"});
-try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}}catch(x){if(x.name!=="AbortError")sag("Sichern hat nicht geklappt.")}});
+try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}merke("gesichert",iso(heute()));aktiv()}catch(x){if(x.name!=="AbortError")sag("Sichern hat nicht geklappt.")}});
 $("mehr").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;e.target.value="";
 try{const b=JSON.parse(await f.text());if(b.art!=="kraftplan"||!istObj(b.wiederholungen))throw 0;
-for(const d in b.wiederholungen)if(istTag(d)&&istObj(b.wiederholungen[d]))for(const id in b.wiederholungen[d]){const v=b.wiederholungen[d][id];if(U[id]&&Array.isArray(v?.w)&&v.w.length&&v.w.every(Number.isFinite))(wdh[d]??={})[id]??={w:v.w,kg:Number.isFinite(v.kg)?v.kg:null}}
+for(const d in b.wiederholungen)if(istTag(d)&&istObj(b.wiederholungen[d]))for(const id in b.wiederholungen[d]){const v=b.wiederholungen[d][id];if(U[id]&&Array.isArray(v?.w)&&v.w.length&&v.w.length<=50&&v.w.every(z=>Number.isInteger(z)&&z>=0&&z<1000))(wdh[d]??={})[id]??={w:v.w,kg:v.kg>0&&v.kg<=500?v.kg:null}}
 for(const d in b.tage||{})if(istTag(d)&&istObj(b.tage[d]))tage[d]={...b.tage[d],...tage[d]};
-for(const id in b.gewichte||{})if(U[id]&&Number.isFinite(b.gewichte[id]))kg[id]??=b.gewichte[id];
+for(const id in b.gewichte||{})if(U[id]&&b.gewichte[id]>0&&b.gewichte[id]<=500)kg[id]??=b.gewichte[id];
 const ok=merke("wiederholungen",wdh)&&merke("tage",tage)&&merke("gewichte",kg);zeige();sag(ok?"Sicherung ergänzt. Vorhandene Einträge sind geblieben.":"Nicht gespeichert. Der Speicher dieses Browsers ist gesperrt.")}catch{sag("Das ist keine Kraftplan-Sicherung.")}});
 $("liste").addEventListener("click",e=>{const k=e.target.closest(".auf");if(!k)return;const a=k.getAttribute("aria-expanded")!=="true";k.setAttribute("aria-expanded",a);$(k.getAttribute("aria-controls")).hidden=!a});
 const geh=m=>{if(m<0||m>LETZTE||m===n)return;n=m;
@@ -253,7 +255,7 @@ if(c!=="ende")wach();
 if(!t)t={tag:heute(),an:Date.now(),f:0,bis:0};
 if(p){const i=+p.dataset.p;stelle(t.f===i?i-1:i)}else if(c==="fertig")stelle(t.f+1);else if(c==="weiter")t.bis=0;else if(c==="ende"){t.bis=0;t.ende=Date.now();sperre?.release?.();zaehle()}
 sichern();($("uhr").querySelector(p?`[data-p="${p.dataset.p}"]`:".los")||$("uhr").querySelector(".los")).focus({preventScroll:true})});
-setInterval(()=>{if(!t?.bis)return;const r=Math.ceil((t.bis-Date.now())/1000);if(r<=0){t.bis=0;if(r>-5)piep();sichern()}else{const s=document.querySelector(".pause strong");if(s)s.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`}},250);
+setInterval(()=>{if(!t?.bis)return;const r=Math.ceil((t.bis-Date.now())/1000);if(r<=0){t.bis=0;if(r>-600)piep();sichern()}else{const s=document.querySelector(".pause strong");if(s)s.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`}},250);
 zeige();
 try{localStorage.removeItem("strava");localStorage.removeItem("laeufe")}catch{} // Zugang aus Fassung 7 bis 10 entfernen
 // Offline und Aktualisierung: beim Öffnen und bei jeder Rückkehr nach neuer Fassung schauen
